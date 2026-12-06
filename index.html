@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GERUNDS: 動名詞 — Bilingual Interactive Grammar App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .audio-btn {
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .audio-btn:hover {
+      transform: scale(1.06);
+    }
+    .audio-btn:active {
+      transform: scale(0.95);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s ease-out forwards;
+    }
+    /* Custom select styling for clean dropdowns without hints */
+    select.problem-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23334155'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.65rem center;
+      background-size: 1rem;
+      padding-right: 2.2rem;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #print-area, #print-area * { visibility: visible; }
+      #print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white;
+        color: black;
+        padding: 15px;
+      }
+      .page-break { page-break-before: always; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <!-- Brand Title -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-xl shadow-md">
+              G
+            </div>
+            <div>
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+                GERUNDS: <span class="text-blue-600">動名詞</span>
+              </h1>
+              <p class="text-xs text-slate-500 font-medium">Bilingual Interactive Grammar, Games &amp; Mock Exam</p>
+            </div>
+          </div>
+          <!-- Audio Speed & Voice Helper -->
+          <button onclick="testAudio()" class="md:hidden px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold flex items-center gap-1">
+            🔊 音声テスト
+          </button>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2" id="main-nav">
+          <button onclick="switchTab('unit28')" data-tab="unit28" class="nav-btn tab-active px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
+            Unit 28 動名詞(1)
+          </button>
+          <button onclick="switchTab('unit29')" data-tab="unit29" class="nav-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
+            Unit 29 動名詞(2)
+          </button>
+          <button onclick="switchTab('unit30')" data-tab="unit30" class="nav-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
+            Unit 30 不定詞・動名詞
+          </button>
+          <button onclick="switchTab('games')" data-tab="games" class="nav-btn bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
+            🎮 GAME 学習ゲーム
+          </button>
+          <button onclick="switchTab('exam')" data-tab="exam" class="nav-btn bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
+            📝 模擬試験 (100点)
+          </button>
+          <button onclick="switchTab('teacher')" data-tab="teacher" class="nav-btn bg-slate-800 hover:bg-slate-900 text-white px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
+            🔒 教員用 (Teacher)
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Toast Notification Banner -->
+    <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-sm font-medium animate-pop"></div>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: UNIT 28                                        -->
+    <!-- ========================================================= -->
+    <section id="sec-unit28" class="tab-section space-y-8">
+      <!-- Unit 28 Banner -->
+      <div class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-2xl p-6 text-white shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-bold uppercase tracking-wider mb-2">Unit 28 • Gerunds (1)</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">動名詞（１）：主語・補語・目的語・前置詞の目的語</h2>
+            <p class="text-blue-100 text-sm mt-1">Understanding Gerunds (&lt;verb + -ing&gt;) as Subjects, Complements, Objects, and Objects of Prepositions.</p>
+          </div>
+          <div class="bg-white/15 backdrop-blur-sm rounded-xl px-4 py-3 text-right">
+            <div class="text-xs text-blue-100">Unit 28 Score / 正解数</div>
+            <div id="score-unit28" class="text-2xl font-extrabold">0 / 28</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grammar Explanations Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Rule 1 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 font-bold flex items-center justify-center text-sm">1</span>
+            <h3 class="font-bold text-lg text-slate-800">文の主語になる動名詞 (Gerund as Subject)</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed mb-3">
+            動名詞〈動詞＋-ing〉は「〜すること」という意味の名詞の働きをし、文の<strong>主語 (S)</strong> になります。単数扱いなので、後ろの動詞は単数形（is, was など）になります。<br>
+            <span class="text-xs text-slate-500">A gerund functions as a noun meaning "doing ~" and can act as the subject of a sentence (treated as singular).</span>
+          </p>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-semibold text-slate-800 text-sm">Taking pictures is a lot of fun.</p>
+              <p class="text-xs text-slate-500">写真を撮ることはとても楽しい。</p>
+            </div>
+            <button onclick="speakText('Taking pictures is a lot of fun.')" class="audio-btn shrink-0 w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center shadow" title="Listen">🔊</button>
+          </div>
+        </div>
+
+        <!-- Rule 2 & 3 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 font-bold flex items-center justify-center text-sm">2-3</span>
+            <h3 class="font-bold text-lg text-slate-800">文の補語 &amp; 現在分詞との違い (Complement vs. Participle)</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed mb-3">
+            <strong>be動詞の後ろ</strong>にきて「S＝C（〜すること）」を表すのが<strong>動名詞（補語）</strong>です。一方、「〜している（ところだ）」と進行中の動作を表す場合は<strong>現在分詞（現在進行形）</strong>です。<br>
+            <span class="text-xs text-slate-500">After "be", if S = C ("is doing ~"), it is a Gerund. If it describes an ongoing action ("is in the middle of doing"), it is a Present Participle.</span>
+          </p>
+          <div class="space-y-2">
+            <div class="bg-emerald-50/70 rounded-xl p-2.5 border border-emerald-200 flex items-center justify-between gap-2">
+              <div>
+                <p class="font-semibold text-slate-800 text-xs sm:text-sm">My pleasure is <span class="underline decoration-emerald-500">reading</span> books. <span class="text-emerald-700 font-bold">[動名詞]</span></p>
+                <p class="text-xs text-slate-500">私の楽しみは本を読むことだ。（S＝C）</p>
+              </div>
+              <button onclick="speakText('My pleasure is reading books.')" class="audio-btn shrink-0 w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow">🔊</button>
+            </div>
+            <div class="bg-amber-50/70 rounded-xl p-2.5 border border-amber-200 flex items-center justify-between gap-2">
+              <div>
+                <p class="font-semibold text-slate-800 text-xs sm:text-sm">My sister is <span class="underline decoration-amber-500">reading</span> a book. <span class="text-amber-700 font-bold">[現在分詞]</span></p>
+                <p class="text-xs text-slate-500">私の姉は本を読んでいるところだ。（進行形）</p>
+              </div>
+              <button onclick="speakText('My sister is reading a book.')" class="audio-btn shrink-0 w-8 h-8 rounded-full bg-amber-600 text-white flex items-center justify-center shadow">🔊</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rule 4 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 font-bold flex items-center justify-center text-sm">4</span>
+            <h3 class="font-bold text-lg text-slate-800">動詞の目的語になる動名詞 (Object of a Verb)</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed mb-3">
+            enjoy, finish, stop, practice, consider などの他動詞の後ろに置いて「〜することを（楽しむ・終える）」という<strong>目的語 (O)</strong> になります。<br>
+            <span class="text-xs text-slate-500">Gerunds act as direct objects after transitive verbs like enjoy, finish, stop, practice, and consider.</span>
+          </p>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-semibold text-slate-800 text-sm">My sister finished cleaning the room.</p>
+              <p class="text-xs text-slate-500">私の姉はその部屋を掃除し終えた。</p>
+            </div>
+            <button onclick="speakText('My sister finished cleaning the room.')" class="audio-btn shrink-0 w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center shadow">🔊</button>
+          </div>
+        </div>
+
+        <!-- Rule 5 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 font-bold flex items-center justify-center text-sm">5</span>
+            <h3 class="font-bold text-lg text-slate-800">前置詞の目的語になる動名詞 (Object of a Preposition)</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed mb-3">
+            <strong>前置詞 (for, at, in, of, without など) の直後に動詞を置くときは、必ず動名詞（-ing形）</strong>にします。（不定詞 to do は置けません）<br>
+            <span class="text-xs text-slate-500">Always use a gerund (-ing) immediately after a preposition (be famous for ~ing, be good at ~ing, without ~ing).</span>
+          </p>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-semibold text-slate-800 text-sm">My daughter is good at using a smartphone.</p>
+              <p class="text-xs text-slate-500">私の娘はスマートフォンを使うのが得意だ。</p>
+            </div>
+            <button onclick="speakText('My daughter is good at using a smartphone.')" class="audio-btn shrink-0 w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center shadow">🔊</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unit 28 Practice Problems Container -->
+      <div id="problems-unit28" class="space-y-6"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: UNIT 29                                        -->
+    <!-- ========================================================= -->
+    <section id="sec-unit29" class="tab-section hidden space-y-8">
+      <div class="bg-gradient-to-r from-indigo-600 to-purple-700 rounded-2xl p-6 text-white shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-bold uppercase tracking-wider mb-2">Unit 29 • Gerunds (2)</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">動名詞（２）：意味上の主語・否定形・受動態・完了形</h2>
+            <p class="text-indigo-100 text-sm mt-1">Sense Subjects, Negative Gerunds, Passive Gerunds (being + p.p.), and Perfect Gerunds (having + p.p.).</p>
+          </div>
+          <div class="bg-white/15 backdrop-blur-sm rounded-xl px-4 py-3 text-right">
+            <div class="text-xs text-indigo-100">Unit 29 Score / 正解数</div>
+            <div id="score-unit29" class="text-2xl font-extrabold">0 / 22</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grammar Explanations Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Rule 1 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-sm">1</span>
+            <h3 class="font-bold text-lg text-slate-800">動名詞の意味上の主語 (Sense Subject)</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed mb-3">
+            文の主語と動名詞の動作主が異なる場合、<strong>動名詞の直前</strong>に意味上の主語を置きます。<br>
+            ・代名詞：<strong>所有格 (my, your, our)</strong> または <strong>目的格 (me, you, us)</strong><br>
+            ・名詞：<strong>そのままの形 (Frank)</strong> または <strong>...'s (Frank's)</strong><br>
+            <span class="text-xs text-slate-500">Place a possessive/objective pronoun or a noun (plain or possessive) right before the gerund to show who does the action.</span>
+          </p>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-semibold text-slate-800 text-sm">I don’t mind <span class="text-indigo-600 font-bold">your [you]</span> using my mobile phone.</p>
+              <p class="text-xs text-slate-500">あなたが私の携帯電話を使っても私はかまわない。</p>
+            </div>
+            <button onclick="speakText('I do not mind your using my mobile phone.')" class="audio-btn shrink-0 w-9 h-9 rounded-full bg-indigo-600 text-white flex items-center justify-center shadow">🔊</button>
+          </div>
+        </div>
+
+        <!-- Rule 2 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-sm">2</span>
+            <h3 class="font-bold text-lg text-slate-800">動名詞の否定形 (Negative Gerund)</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed mb-3">
+            「〜しないこと」を表すときは、動名詞の<strong>直前に not または never</strong> を置きます。（not doing / never doing）<br>
+            <span class="text-xs text-slate-500">To negate a gerund, place "not" or "never" directly before the -ing verb.</span>
+          </p>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-semibold text-slate-800 text-sm"><span class="text-indigo-600 font-bold">Not having</span> breakfast is bad for your health.</p>
+              <p class="text-xs text-slate-500">朝食を食べないのは健康に悪い。</p>
+            </div>
+            <button onclick="speakText('Not having breakfast is bad for your health.')" class="audio-btn shrink-0 w-9 h-9 rounded-full bg-indigo-600 text-white flex items-center justify-center shadow">🔊</button>
+          </div>
+        </div>
+
+        <!-- Rule 3 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-sm">3</span>
+            <h3 class="font-bold text-lg text-slate-800">動名詞の受動態 (Passive Gerund)</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed mb-3">
+            「〜されること」という受け身の意味を表すときは、<strong>being ＋ 過去分詞</strong> の形を使います。<br>
+            <span class="text-xs text-slate-500">Use "being + past participle" to express a passive meaning ("being seen", "being asked").</span>
+          </p>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-semibold text-slate-800 text-sm">He left the room without <span class="text-indigo-600 font-bold">being seen</span> by anybody.</p>
+              <p class="text-xs text-slate-500">彼はだれにも見られずにその部屋を出た。</p>
+            </div>
+            <button onclick="speakText('He left the room without being seen by anybody.')" class="audio-btn shrink-0 w-9 h-9 rounded-full bg-indigo-600 text-white flex items-center justify-center shadow">🔊</button>
+          </div>
+        </div>
+
+        <!-- Rule 4 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-sm">4</span>
+            <h3 class="font-bold text-lg text-slate-800">動名詞の完了形 (Perfect Gerund)</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed mb-3">
+            述語動詞（現在・過去）よりも<strong>前の時（以前〜したこと／〜だったこと）</strong>を表すときは、<strong>having ＋ 過去分詞</strong> を使います。<br>
+            <span class="text-xs text-slate-500">Use "having + past participle" when the gerund action happened earlier than the main verb.</span>
+          </p>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-semibold text-slate-800 text-sm">He admitted <span class="text-indigo-600 font-bold">having met</span> her before.</p>
+              <p class="text-xs text-slate-500">彼は彼女に以前会ったと認めた。</p>
+            </div>
+            <button onclick="speakText('He admitted having met her before.')" class="audio-btn shrink-0 w-9 h-9 rounded-full bg-indigo-600 text-white flex items-center justify-center shadow">🔊</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unit 29 Practice Problems Container -->
+      <div id="problems-unit29" class="space-y-6"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: UNIT 30 (DEEP EXPLANATION + ALL PROBLEMS)      -->
+    <!-- ========================================================= -->
+    <section id="sec-unit30" class="tab-section hidden space-y-8">
+      <div class="bg-gradient-to-r from-teal-600 to-emerald-700 rounded-2xl p-6 text-white shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-bold uppercase tracking-wider mb-2">Unit 30 • Infinitives vs. Gerunds</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">不定詞・動名詞：目的語の選択と意味の違い</h2>
+            <p class="text-teal-100 text-sm mt-1">Careful Guide: Why some verbs ONLY take Gerunds (-ing) while others ONLY take Infinitives (to + V).</p>
+          </div>
+          <div class="bg-white/15 backdrop-blur-sm rounded-xl px-4 py-3 text-right">
+            <div class="text-xs text-teal-100">Unit 30 Score / 正解数</div>
+            <div id="score-unit30" class="text-2xl font-extrabold">0 / 29</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deep Bilingual Comparison: Why Gerund-only vs Infinitive-only -->
+      <div class="bg-white rounded-2xl p-6 border-2 border-teal-500/30 shadow-md space-y-6">
+        <div class="border-b border-slate-200 pb-4">
+          <span class="px-2.5 py-1 bg-teal-100 text-teal-800 rounded-md text-xs font-bold">CORE GRAMMAR DEEP DIVE / 徹底解説</span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
+            なぜ「動名詞だけ」をとる動詞と「不定詞だけ」をとる動詞があるのか？
+          </h3>
+          <p class="text-sm text-slate-600 mt-1">
+            英語の動詞は、その動詞が持つ<strong>「時間的なイメージ（過去・反復 vs 未来・志向）」</strong>によって、後ろに続く形（動名詞 -ing か 不定詞 to V）が厳密に決まります。
+            <br><span class="text-xs text-slate-500">In English, whether a verb takes ONLY a gerund (-ing) or ONLY an infinitive (to + verb) depends on the verb's inherent core nuance: <strong>past/ongoing reality</strong> vs. <strong>future-oriented intention</strong>.</span>
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- LEFT: GERUND ONLY -->
+          <div class="bg-rose-50/60 border border-rose-200 rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-3 py-1 bg-rose-600 text-white text-xs font-extrabold rounded-full">ONLY GERUND (-ing のみ)</span>
+                <span class="text-xs font-bold text-rose-700">イメージ：反復・過去・現実の行為</span>
+              </div>
+              <h4 class="font-bold text-slate-900 text-base mb-2">
+                動名詞（-ing）だけを目的語にとる動詞
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-4">
+                <strong>【なぜ -ing なのか？】</strong><br>
+                動名詞（-ing）は<strong>「実際に行われていること・すでにある行為・反復動作」</strong>を表します。「楽しむ (enjoy)」「終える (finish)」「やめる (stop / give up)」「練習する (practice)」「嫌だと思う (mind)」「よく考える (consider)」は、頭の中で<strong>実際の動作シーンを思い浮かべたり、すでに行っている行為を中断・完了したりする動詞</strong>なので、未来を表す <code class="bg-white px-1 rounded text-rose-700">to</code> とは相性が悪く、<strong>必ず動名詞 (-ing)</strong> をとります！
+                <br><span class="text-xs text-slate-500 mt-1 block">Gerunds (-ing) convey real, ongoing, or repeated actions. Verbs like <em>enjoy, finish, stop, practice, consider, mind, give up</em> refer to experiencing, stopping, or reflecting on an actual activity—never a future goal—so they strictly require <strong>-ing</strong>.</span>
+              </p>
+              <div class="bg-white rounded-xl p-3 border border-rose-200 mb-3">
+                <div class="text-xs font-bold text-rose-800 mb-1.5">覚えるべき「動名詞のみ」重要動詞 (MEGAFEPS):</div>
+                <ul class="grid grid-cols-2 gap-1.5 text-xs text-slate-700">
+                  <li>• <strong>enjoy ~ing</strong>（〜を楽しむ）</li>
+                  <li>• <strong>finish ~ing</strong>（〜し終える）</li>
+                  <li>• <strong>stop ~ing</strong>（〜するのをやめる）</li>
+                  <li>• <strong>practice ~ing</strong>（〜する練習をする）</li>
+                  <li>• <strong>consider ~ing</strong>（〜することをよく考える）</li>
+                  <li>• <strong>mind ~ing</strong>（〜するのを嫌だと思う）</li>
+                  <li>• <strong>give up ~ing</strong>（〜するのをあきらめる）</li>
+                  <li>• <strong>admit ~ing</strong>（〜したことを認める）</li>
+                </ul>
+              </div>
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-rose-200 flex items-center justify-between gap-2">
+              <div>
+                <p class="text-xs sm:text-sm font-bold text-slate-800">Jim <span class="text-rose-600 underline">gave up looking</span> for his glasses. <span class="text-red-500 text-xs">(× to look)</span></p>
+                <p class="text-xs text-slate-500">ジムは眼鏡を探すのをあきらめた。</p>
+              </div>
+              <button onclick="speakText('Jim gave up looking for his glasses.')" class="audio-btn shrink-0 w-8 h-8 rounded-full bg-rose-600 text-white flex items-center justify-center shadow">🔊</button>
+            </div>
+          </div>
+
+          <!-- RIGHT: INFINITIVE ONLY -->
+          <div class="bg-sky-50/60 border border-sky-200 rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-3 py-1 bg-sky-600 text-white text-xs font-extrabold rounded-full">ONLY INFINITIVE (to + 動詞の原形 のみ)</span>
+                <span class="text-xs font-bold text-sky-700">イメージ：未来・矢印（→）・目標</span>
+              </div>
+              <h4 class="font-bold text-slate-900 text-base mb-2">
+                不定詞（to + V）だけを目的語にとる動詞
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-4">
+                <strong>【なぜ to 不定詞なのか？】</strong><br>
+                前置詞 <code class="bg-white px-1 rounded text-sky-700">to</code> には本来<strong>「〜へ向かって（→）」という未来・到達点への矢印</strong>のイメージがあります。「望む (want / wish / hope)」「決める (decide)」「約束する (promise)」「〜できるようになる (learn)」「なんとか〜する (manage)」はすべて、<strong>「まだ実現していない未来の目標に向かって進む」</strong>動詞であるため、<strong>必ず不定詞 (to + 原形)</strong> をとり、動名詞 (-ing) をとることはできません！
+                <br><span class="text-xs text-slate-500 mt-1 block">The word <em>to</em> points toward the future (→). Verbs like <em>want, wish, hope, decide, promise, learn, manage</em> express desires, decisions, or efforts toward a future action that has not happened yet, so they strictly require <strong>to + infinitive</strong>.</span>
+              </p>
+              <div class="bg-white rounded-xl p-3 border border-sky-200 mb-3">
+                <div class="text-xs font-bold text-sky-800 mb-1.5">覚えるべき「不定詞のみ」重要動詞:</div>
+                <ul class="grid grid-cols-2 gap-1.5 text-xs text-slate-700">
+                  <li>• <strong>want to V</strong>（〜したいと思う）</li>
+                  <li>• <strong>wish to V</strong>（〜することを望む）</li>
+                  <li>• <strong>hope to V</strong>（〜することを望む）</li>
+                  <li>• <strong>decide to V</strong>（〜することを決める）</li>
+                  <li>• <strong>promise to V</strong>（〜することを約束する）</li>
+                  <li>• <strong>learn to V</strong>（〜できるようになる）</li>
+                  <li>• <strong>manage to V</strong>（なんとか〜する）</li>
+                  <li>• <strong>agree to V</strong>（〜することに同意する）</li>
+                </ul>
+              </div>
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-sky-200 flex items-center justify-between gap-2">
+              <div>
+                <p class="text-xs sm:text-sm font-bold text-slate-800">I <span class="text-sky-600 underline">decided to agree</span> to his plan. <span class="text-red-500 text-xs">(× agreeing)</span></p>
+                <p class="text-xs text-slate-500">私は彼の計画に同意することに決めた。</p>
+              </div>
+              <button onclick="speakText('I decided to agree to his plan.')" class="audio-btn shrink-0 w-8 h-8 rounded-full bg-sky-600 text-white flex items-center justify-center shadow">🔊</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Two Boxes: Both Same Meaning & Different Meaning -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+          <!-- Both with almost same meaning -->
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+            <h4 class="font-bold text-slate-800 text-sm mb-1.5 flex items-center gap-2">
+              <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded text-xs">BOTH (ほぼ同じ意味)</span>
+              動名詞・不定詞どちらもとる動詞
+            </h4>
+            <p class="text-xs text-slate-600 mb-2">
+              <strong>begin, start</strong>（〜し始める）, <strong>like, love, prefer</strong>（〜するのが好きだ・好む）, <strong>hate</strong>（〜するのを嫌う）は、どちらを後ろに置いてもほぼ同じ意味になります。
+            </p>
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200 flex items-center justify-between">
+              <div class="text-xs">
+                <p class="font-semibold text-slate-800">We love <span class="text-emerald-600 font-bold">to go / going</span> camping in summer.</p>
+                <p class="text-slate-500">私たちは夏にキャンプに行くのが大好きだ。</p>
+              </div>
+              <button onclick="speakText('We love going camping in summer.')" class="audio-btn w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs">🔊</button>
+            </div>
+          </div>
+
+          <!-- Meaning changes -->
+          <div class="bg-amber-50/70 rounded-2xl p-4 border border-amber-200">
+            <h4 class="font-bold text-slate-800 text-sm mb-1.5 flex items-center gap-2">
+              <span class="px-2 py-0.5 bg-amber-200 text-amber-900 rounded text-xs">MEANING CHANGES (意味が変わる)</span>
+              過去(-ing) vs 未来(to V) で意味が変わる動詞
+            </h4>
+            <ul class="text-xs text-slate-700 space-y-1">
+              <li>• <strong>remember ~ing</strong>（〜したことを覚えている） / <strong>remember to V</strong>（〜することを覚えている）</li>
+              <li>• <strong>forget ~ing</strong>（〜したことを忘れる） / <strong>forget to V</strong>（〜することを忘れる）</li>
+              <li>• <strong>try ~ing</strong>（試しに〜してみる） / <strong>try to V</strong>（〜しようと試みる）</li>
+              <li>• <strong>stop ~ing</strong>（〜するのをやめる） / <strong>stop to V</strong>（〜するために立ち止まる）</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unit 30 Practice Problems Container -->
+      <div id="problems-unit30" class="space-y-6"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: INTERACTIVE GAMES                              -->
+    <!-- ========================================================= -->
+    <section id="sec-games" class="tab-section hidden space-y-6">
+      <div class="bg-gradient-to-r from-emerald-600 to-teal-700 rounded-2xl p-6 text-white shadow-lg">
+        <span class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-bold uppercase tracking-wider mb-2">Interactive Arcade • ゲームでマスター</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">GERUNDS &amp; INFINITIVES 学習ゲームセンター</h2>
+        <p class="text-emerald-100 text-sm mt-1">3つのゲームで「動名詞のみ vs 不定詞のみ」「重要単語・熟語」「文構造」を楽しく完全攻略しよう！</p>
+      </div>
+
+      <!-- Game Selector Pills -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <button onclick="selectGame('sorter')" id="btn-game-sorter" class="game-tab-btn p-4 rounded-2xl bg-emerald-600 text-white font-bold text-left shadow-md transition">
+          <div class="text-xs opacity-85 uppercase">Game 1 • Focused Drill</div>
+          <div class="text-base sm:text-lg mt-0.5">⚡ 動名詞のみ vs 不定詞のみ仕分け</div>
+          <div class="text-xs opacity-90 mt-1">Gerund-Only vs. Infinitive-Only Verbs</div>
+        </button>
+        <button onclick="selectGame('vocab')" id="btn-game-vocab" class="game-tab-btn p-4 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-bold text-left shadow-sm transition">
+          <div class="text-xs text-slate-500 uppercase">Game 2 • Vocabulary &amp; Idioms</div>
+          <div class="text-base sm:text-lg mt-0.5">🎯 重要熟語・単語スピードマッチ</div>
+          <div class="text-xs text-slate-500 mt-1">Prepositions, Meanings &amp; Key Phrases</div>
+        </button>
+        <button onclick="selectGame('builder')" id="btn-game-builder" class="game-tab-btn p-4 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-bold text-left shadow-sm transition">
+          <div class="text-xs text-slate-500 uppercase">Game 3 • Grammar Builder</div>
+          <div class="text-base sm:text-lg mt-0.5">🧩 動名詞・語順パズルチャレンジ</div>
+          <div class="text-xs text-slate-500 mt-1">Sense Subject, Negative, Passive &amp; Perfect</div>
+        </button>
+      </div>
+
+      <!-- GAME 1: Gerund-Only vs Infinitive-Only Focused Game -->
+      <div id="game-panel-sorter" class="bg-white rounded-2xl p-6 border border-slate-200 shadow-md">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-6">
+          <div>
+            <h3 class="text-xl font-extrabold text-slate-900">⚡ 動名詞のみ (-ing) vs 不定詞のみ (to V) 仕分けバトル</h3>
+            <p class="text-xs sm:text-sm text-slate-600">表示される動詞が「動名詞だけをとる動詞」か「不定詞だけをとる動詞」かを瞬時に見分けよう！音声付き！</p>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="bg-slate-100 px-3.5 py-2 rounded-xl text-center">
+              <div class="text-[11px] font-bold text-slate-500">SCORE</div>
+              <div id="g1-score" class="text-lg font-extrabold text-emerald-600">0</div>
+            </div>
+            <div class="bg-slate-100 px-3.5 py-2 rounded-xl text-center">
+              <div class="text-[11px] font-bold text-slate-500">STREAK</div>
+              <div id="g1-streak" class="text-lg font-extrabold text-amber-600">0 🔥</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="max-w-xl mx-auto text-center space-y-6 py-4">
+          <div class="bg-gradient-to-b from-slate-50 to-slate-100 border-2 border-slate-200 rounded-2xl p-6 shadow-inner">
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Target Verb / 動詞</div>
+            <div class="flex items-center justify-center gap-3">
+              <span id="g1-verb" class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">enjoy</span>
+              <button onclick="speakText(document.getElementById('g1-verb').textContent)" class="audio-btn w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center shadow">🔊</button>
+            </div>
+            <div id="g1-meaning" class="text-sm font-bold text-slate-600 mt-2">〜を楽しむ</div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button onclick="answerGame1('gerund')" class="p-4 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-extrabold shadow-lg transform transition active:scale-95">
+              <div class="text-lg">動名詞のみ (-ing)</div>
+              <div class="text-xs opacity-90 font-normal mt-0.5">Gerund Only (e.g., ~ doing)</div>
+            </button>
+            <button onclick="answerGame1('infinitive')" class="p-4 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-extrabold shadow-lg transform transition active:scale-95">
+              <div class="text-lg">不定詞のみ (to + 原形)</div>
+              <div class="text-xs opacity-90 font-normal mt-0.5">Infinitive Only (e.g., ~ to do)</div>
+            </button>
+          </div>
+
+          <div id="g1-feedback" class="min-h-[64px] flex items-center justify-center"></div>
+        </div>
+      </div>
+
+      <!-- GAME 2: Vocabulary & Nuance Match -->
+      <div id="game-panel-vocab" class="hidden bg-white rounded-2xl p-6 border border-slate-200 shadow-md">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-6">
+          <div>
+            <h3 class="text-xl font-extrabold text-slate-900">🎯 重要熟語・単語スピードマッチ (Vocabulary &amp; Idioms)</h3>
+            <p class="text-xs sm:text-sm text-slate-600">日本語の意味に合う正しい英語表現（前置詞＋動名詞、意味が変わる動詞など）を選ぼう！</p>
+          </div>
+          <div class="bg-slate-100 px-4 py-2 rounded-xl text-center">
+            <div class="text-[11px] font-bold text-slate-500">SCORE</div>
+            <div id="g2-score" class="text-lg font-extrabold text-blue-600">0</div>
+          </div>
+        </div>
+
+        <div class="max-w-2xl mx-auto space-y-5">
+          <div class="bg-blue-50 border border-blue-200 rounded-2xl p-5 text-center">
+            <div class="text-xs font-bold text-blue-600 uppercase mb-1">Japanese Meaning / 日本語の意味</div>
+            <div id="g2-prompt" class="text-xl sm:text-2xl font-extrabold text-slate-900">〜することを誇りに思っている</div>
+          </div>
+          <div id="g2-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <div id="g2-feedback" class="min-h-[56px] text-center"></div>
+        </div>
+      </div>
+
+      <!-- GAME 3: Sentence Builder -->
+      <div id="game-panel-builder" class="hidden bg-white rounded-2xl p-6 border border-slate-200 shadow-md">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-6">
+          <div>
+            <h3 class="text-xl font-extrabold text-slate-900">🧩 動名詞・語順パズルチャレンジ (Grammar Builder)</h3>
+            <p class="text-xs sm:text-sm text-slate-600">単語カードをタップして正しい英文を組み立てよう！（否定・受動態・完了形・意味上の主語）</p>
+          </div>
+          <div class="bg-slate-100 px-4 py-2 rounded-xl text-center">
+            <div class="text-[11px] font-bold text-slate-500">SOLVED</div>
+            <div id="g3-score" class="text-lg font-extrabold text-purple-600">0</div>
+          </div>
+        </div>
+
+        <div class="max-w-2xl mx-auto space-y-5">
+          <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4">
+            <div class="text-xs font-bold text-purple-700 mb-1">Target Japanese / 次の日本文に合う英文を作ろう</div>
+            <div id="g3-jp" class="text-base sm:text-lg font-bold text-slate-900">朝食を食べないのは健康に悪い。</div>
+          </div>
+
+          <!-- Answer Construction Slot -->
+          <div id="g3-answer-box" class="min-h-[60px] p-3 bg-slate-100 border-2 border-dashed border-slate-300 rounded-2xl flex flex-wrap gap-2 items-center"></div>
+
+          <!-- Word Bank -->
+          <div id="g3-word-bank" class="flex flex-wrap gap-2 justify-center p-2"></div>
+
+          <div class="flex items-center justify-center gap-3">
+            <button onclick="resetGame3Current()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm">やり直す (Reset)</button>
+            <button onclick="checkGame3()" class="px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm shadow">判定する (Check)</button>
+          </div>
+          <div id="g3-feedback" class="min-h-[48px] text-center"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5: MOCK EXAM (模擬試験 - 100 POINTS, 45 QUESTIONS) -->
+    <!-- ========================================================= -->
+    <section id="sec-exam" class="tab-section hidden space-y-6">
+      <div class="bg-gradient-to-r from-amber-600 to-orange-700 rounded-2xl p-6 text-white shadow-lg">
+        <span class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-bold uppercase tracking-wider mb-2">Final Assessment • オンライン模擬試験</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">GERUNDS: 動名詞 総合模擬試験（100点満点・全45問）</h2>
+        <p class="text-amber-100 text-sm mt-1">
+          【試験ルール】氏名・クラス・出席番号を入力して開始してください。各問題<strong>最大2回まで</strong>解答できます。1回目に間違えた場合は即座に再挑戦の指示が出ます。
+        </p>
+      </div>
+
+      <!-- Student Registration Gate -->
+      <div id="exam-registration" class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-md max-w-xl mx-auto space-y-5">
+        <div class="border-b border-slate-100 pb-3">
+          <h3 class="text-xl font-extrabold text-slate-900">受験者情報の入力 (Student Information)</h3>
+          <p class="text-xs text-slate-500 mt-1">すべての項目を入力すると模擬試験（全45問・100点満点）が開始されます。</p>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">氏名 <span class="text-red-500">*</span></label>
+            <input type="text" id="student-name" placeholder="例：山田 太郎" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-1">クラス <span class="text-red-500">*</span></label>
+              <input type="text" id="student-class" placeholder="例：2年3組 / 2-3" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-1">出席番号 <span class="text-red-500">*</span></label>
+              <input type="text" id="student-number" placeholder="例：15" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm" />
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-900 space-y-1">
+          <div class="font-bold">⚠️ 受験上の注意：</div>
+          <p>• 配点：2点問題 × 40問（80点）＋ 1点問題 × 20問（20点）＝ <strong>合計60問・100点満点</strong></p>
+          <p>• 各問題の解答チャンスは<strong>最大2回まで</strong>です。1回目で不正解の場合、すぐに再挑戦してください。</p>
+        </div>
+
+        <button onclick="startMockExam()" class="w-full py-3.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-base shadow-lg transition">
+          模擬試験を開始する (Start Exam)
+        </button>
+      </div>
+
+      <!-- Active Exam Interface -->
+      <div id="exam-active-area" class="hidden space-y-6">
+        <!-- Sticky Exam Status Bar -->
+        <div class="bg-white border border-amber-200 rounded-2xl p-4 shadow-md sticky top-20 z-30 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+            <span class="px-3 py-1 bg-slate-100 rounded-lg font-bold text-slate-700">クラス: <span id="disp-class"></span></span>
+            <span class="px-3 py-1 bg-slate-100 rounded-lg font-bold text-slate-700">番号: <span id="disp-number"></span></span>
+            <span class="px-3 py-1 bg-slate-100 rounded-lg font-bold text-slate-700">氏名: <span id="disp-name"></span></span>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="text-right">
+              <div class="text-[11px] font-bold text-slate-400">COMPLETED / 完了</div>
+              <div id="exam-progress" class="text-sm font-extrabold text-slate-700">0 / 60 問</div>
+            </div>
+            <div class="bg-amber-100 px-4 py-1.5 rounded-xl text-right">
+              <div class="text-[11px] font-bold text-amber-800">CURRENT SCORE</div>
+              <div id="exam-live-score" class="text-xl font-black text-amber-700">0 / 100 点</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exam Questions List -->
+        <div id="exam-questions-container" class="space-y-4"></div>
+
+        <!-- Final Submit / Result Card -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-md text-center space-y-4">
+          <button onclick="finishMockExam()" class="px-8 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-base shadow-lg">
+            試験を終了して最終成績を表示する (Finish &amp; View Result)
+          </button>
+          <div id="exam-final-report" class="hidden max-w-xl mx-auto bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-300 rounded-2xl p-6 text-left space-y-3 animate-pop"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 6: TEACHER PORTAL (PASSWORD: 2026)                -->
+    <!-- ========================================================= -->
+    <section id="sec-teacher" class="tab-section hidden space-y-6">
+      <div class="bg-slate-900 rounded-2xl p-6 text-white shadow-lg">
+        <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-xs font-bold uppercase tracking-wider mb-2">Restricted Access • 教員専用ポータル</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Teacher Portal（教員用ダウンロード・印刷センター）</h2>
+        <p class="text-slate-300 text-sm mt-1">模擬試験問題用紙・模範解答・生徒配布用「解答用紙」のダウンロードおよび印刷が可能です。</p>
+      </div>
+
+      <!-- Password Gate -->
+      <div id="teacher-login-box" class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-md max-w-md mx-auto space-y-4">
+        <div class="text-center">
+          <div class="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center text-xl mx-auto mb-3">🔐</div>
+          <h3 class="text-lg font-extrabold text-slate-900">教員用パスワードを入力してください</h3>
+          <p class="text-xs text-slate-500 mt-1">Enter the 4-digit teacher password to unlock exam documents.</p>
+        </div>
+        <div>
+          <input type="password" id="teacher-pw-input" placeholder="パスワード (Password)" onkeydown="if(event.key==='Enter') unlockTeacherPortal()" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-center text-lg tracking-widest font-bold focus:ring-2 focus:ring-blue-600 outline-none" />
+        </div>
+        <button onclick="unlockTeacherPortal()" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm shadow">
+          ロックを解除 (Unlock Portal)
+        </button>
+      </div>
+
+      <!-- Unlocked Teacher Dashboard -->
+      <div id="teacher-dashboard" class="hidden space-y-6">
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2 text-emerald-800 font-bold text-sm">
+            <span>✅ 認証完了：教員用リソースがすべて利用可能です。</span>
+          </div>
+          <button onclick="lockTeacherPortal()" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-emerald-800 text-xs font-bold hover:bg-emerald-100">
+            ロックする (Lock)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Card 1: Exam Paper -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+            <div>
+              <span class="px-2.5 py-1 bg-blue-100 text-blue-800 rounded text-xs font-bold">試験問題 (Exam Paper)</span>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-2">模擬試験 問題用紙（全60問・100点）</h3>
+              <p class="text-xs text-slate-600 mt-1">Unit 28〜30のすべての文法事項を網羅した定期考査・実力テスト形式の問題データです。</p>
+            </div>
+            <div class="space-y-2">
+              <button onclick="downloadDoc('exam')" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow">
+                ⬇️ 問題用紙をダウンロード (.html / Word互換)
+              </button>
+              <button onclick="previewAndPrint('exam')" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">
+                🖨️ プレビュー・PDF印刷
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 2: Student Answer Sheet (解答用紙) -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+            <div>
+              <span class="px-2.5 py-1 bg-amber-100 text-amber-800 rounded text-xs font-bold">解答用紙 (Answer Sheet)</span>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-2">生徒配布用 解答用紙（配点・得点欄付）</h3>
+              <p class="text-xs text-slate-600 mt-1">クラス・番号・氏名記入欄および1番〜60番の解答欄・配点表を備えた印刷用解答用紙です。</p>
+            </div>
+            <div class="space-y-2">
+              <button onclick="downloadDoc('sheet')" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow">
+                ⬇️ 解答用紙をダウンロード (.html / Word互換)
+              </button>
+              <button onclick="previewAndPrint('sheet')" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">
+                🖨️ プレビュー・PDF印刷
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 3: Answer Key (模範解答) -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+            <div>
+              <span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded text-xs font-bold">模範解答 (Answer Key)</span>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-2">模範解答・全問和訳・解説シート</h3>
+              <p class="text-xs text-slate-600 mt-1">全60問の正解・配点・日本語訳・文法ポイントをまとめた教員採点用シートです。</p>
+            </div>
+            <div class="space-y-2">
+              <button onclick="downloadDoc('key')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow">
+                ⬇️ 模範解答をダウンロード (.html / Word互換)
+              </button>
+              <button onclick="previewAndPrint('key')" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">
+                🖨️ プレビュー・PDF印刷
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Print Preview Container -->
+        <div id="teacher-preview-wrapper" class="hidden bg-white rounded-2xl p-6 border border-slate-300 shadow-lg space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <h4 id="preview-title" class="font-extrabold text-slate-800">ドキュメントプレビュー</h4>
+            <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold shadow">
+              🖨️ このページを印刷 / PDF保存
+            </button>
+          </div>
+          <div id="print-area" class="prose max-w-none text-sm"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
+      <strong>GERUNDS: 動名詞</strong> — Interactive Bilingual Grammar Studio (Units 28, 29 &amp; 30) • Audio powered by Web Speech API
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT DATA & APPLICATION LOGIC                       -->
+  <!-- ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. SPEECH SYNTHESIS (ENGLISH AUDIO FOR EVERY SENTENCE)
+    // ---------------------------------------------------------
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('お使いのブラウザは音声読み上げに対応していません。');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      // Clean blanks or brackets for natural pronunciation
+      const clean = text
+        .replace(/_{2,}/g, ' blank ')
+        .replace(/\[.*?\]/g, '')
+        .replace(/\(.*?\)/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const utter = new SpeechSynthesisUtterance(clean);
+      utter.lang = 'en-US';
+      utter.rate = 0.92;
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find(v => v.lang.includes('en-US') && v.name.includes('Google')) ||
+                      voices.find(v => v.lang.includes('en'));
+      if (enVoice) utter.voice = enVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function testAudio() {
+      speakText('Welcome to Gerunds interactive grammar studio!');
+      showToast('🔊 英語音声を再生しています...');
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    // ---------------------------------------------------------
+    // 2. NAVIGATION TABS
+    // ---------------------------------------------------------
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById('sec-' + tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('tab-active');
+        if (btn.dataset.tab === 'games') {
+          btn.className = 'nav-btn bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition';
+        } else if (btn.dataset.tab === 'exam') {
+          btn.className = 'nav-btn bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition';
+        } else if (btn.dataset.tab === 'teacher') {
+          btn.className = 'nav-btn bg-slate-800 hover:bg-slate-900 text-white px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition';
+        } else {
+          btn.className = 'nav-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition';
+        }
+      });
+
+      const activeBtn = document.querySelector(`.nav-btn[data-tab="${tabId}"]`);
+      if (activeBtn) {
+        activeBtn.className = 'nav-btn tab-active px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---------------------------------------------------------
+    // 3. COMPLETE PROBLEM BANK (ALL PROBLEMS FROM UNITS 28, 29, 30)
+    //    Modified with dropdown multiple-choice (no hints) + Japanese meanings + full audio
+    // ---------------------------------------------------------
+    const unitProblemsData = {
+      unit28: [
+        {
+          sectionTitle: '1. 文の主語になる動名詞 (Gerund as Subject)',
+          instruction: '次の文の空所に最も適切な動名詞をドロップダウンから選びなさい。',
+          items: [
+            { id: 'u28-1-1', before: '', after: 'pictures is a lot of fun.', options: ['Take', 'Taking', 'Took', 'Taken'], answer: 'Taking', fullEn: 'Taking pictures is a lot of fun.', jp: '写真を撮ることはとても楽しい。' },
+            { id: 'u28-1-2', before: '', after: 'too fast is dangerous.', options: ['Drive', 'Drives', 'Driving', 'Driven'], answer: 'Driving', fullEn: 'Driving too fast is dangerous.', jp: 'スピードを出しすぎて運転することは危険だ。' },
+            { id: 'u28-1-3', before: '', after: 'the world is difficult.', options: ['Change', 'Changed', 'Changing', 'Changes'], answer: 'Changing', fullEn: 'Changing the world is difficult.', jp: '世界を変えることは難しい。' },
+            { id: 'u28-1-4', before: '', after: 'video games is very exciting.', options: ['Playing', 'Play', 'Played', 'Plays'], answer: 'Playing', fullEn: 'Playing video games is very exciting.', jp: 'テレビゲームをすることはとてもワクワクする。' },
+            { id: 'u28-1-5', before: '', after: 'his question was not easy.', options: ['Answer', 'Answered', 'Answering', 'Answers'], answer: 'Answering', fullEn: 'Answering his question was not easy.', jp: '彼の質問に答えることは簡単ではなかった。' },
+            { id: 'u28-1-6', before: '', after: 'languages is interesting.', options: ['Learn', 'Learning', 'Learned', 'Learns'], answer: 'Learning', fullEn: 'Learning languages is interesting.', jp: '言語を学ぶことはおもしろい。' }
+          ]
+        },
+        {
+          sectionTitle: '2. 文の補語になる動名詞 (Gerund as Complement)',
+          instruction: '日本文に合うように、空所に適切な動名詞句をドロップダウンから選びなさい。',
+          items: [
+            { id: 'u28-2-1', before: 'Koji’s hobby is', after: '.', options: ['make model planes', 'making model planes', 'made model planes', 'makes model planes'], answer: 'making model planes', fullEn: 'Koji’s hobby is making model planes.', jp: 'コウジの趣味は模型飛行機を作ることだ。' },
+            { id: 'u28-2-2', before: 'Her job is', after: '.', options: ['sell flowers', 'sold flowers', 'selling flowers', 'sells flowers'], answer: 'selling flowers', fullEn: 'Her job is selling flowers.', jp: '彼女の仕事は花を売ることだ。' },
+            { id: 'u28-2-3', before: 'My favorite activity is', after: '.', options: ['writing stories', 'write stories', 'wrote stories', 'written stories'], answer: 'writing stories', fullEn: 'My favorite activity is writing stories.', jp: '私の一番好きな活動は物語を書くことだ。' },
+            { id: 'u28-2-4', before: 'One of his hobbies is', after: '.', options: ['draw comics', 'drew comics', 'drawing comics', 'drawn comics'], answer: 'drawing comics', fullEn: 'One of his hobbies is drawing comics.', jp: '彼の趣味の一つは漫画を描くことだ。' },
+            { id: 'u28-2-5', before: 'Their work is', after: '.', options: ['carry out the project', 'carrying out the project', 'carried out the project', 'carries out the project'], answer: 'carrying out the project', fullEn: 'Their work is carrying out the project.', jp: '彼らの仕事はその計画を実行することだ。' }
+          ]
+        },
+        {
+          sectionTitle: '3. 現在進行形と補語の働きをする動名詞 (Gerund vs. Present Participle)',
+          instruction: '次の文の太字の -ing 形が「動名詞」か「現在分詞」かをドロップダウンから選びなさい。',
+          items: [
+            { id: 'u28-3-1', before: 'Mr. Brown’s work is <u>teaching</u> children English. →', after: '', options: ['動名詞 (Gerund)', '現在分詞 (Present Participle)'], answer: '動名詞 (Gerund)', fullEn: 'Mr. Brown’s work is teaching children English.', jp: 'ブラウン先生の仕事は子どもたちに英語を教えることだ。' },
+            { id: 'u28-3-2', before: 'Mr. Brown is <u>teaching</u> children English. →', after: '', options: ['動名詞 (Gerund)', '現在分詞 (Present Participle)'], answer: '現在分詞 (Present Participle)', fullEn: 'Mr. Brown is teaching children English.', jp: 'ブラウン先生は子どもたちに英語を教えているところだ。' },
+            { id: 'u28-3-3', before: 'She is <u>running</u> along the street. →', after: '', options: ['動名詞 (Gerund)', '現在分詞 (Present Participle)'], answer: '現在分詞 (Present Participle)', fullEn: 'She is running along the street.', jp: '彼女は通りに沿って走っているところだ。' },
+            { id: 'u28-3-4', before: 'Her daily habit is <u>running</u> along the street. →', after: '', options: ['動名詞 (Gerund)', '現在分詞 (Present Participle)'], answer: '動名詞 (Gerund)', fullEn: 'Her daily habit is running along the street.', jp: '彼女の毎日の習慣は通りに沿って走ることだ。' }
+          ]
+        },
+        {
+          sectionTitle: '4. 動詞の目的語になる動名詞 (Gerund as Object of a Verb)',
+          instruction: '次の日本文に合うように、空所に適切な語をドロップダウンから選びなさい。',
+          items: [
+            { id: 'u28-4-1', before: 'Jim and I enjoyed', after: 'in the pool after school.', options: ['swim', 'swimming', 'to swim', 'swam'], answer: 'swimming', fullEn: 'Jim and I enjoyed swimming in the pool after school.', jp: 'ジムと私は放課後，プールで泳いで楽しんだ。' },
+            { id: 'u28-4-2', before: 'My sister finished', after: 'the room.', options: ['clean', 'to clean', 'cleaning', 'cleaned'], answer: 'cleaning', fullEn: 'My sister finished cleaning the room.', jp: '私の姉はその部屋を掃除し終えた。' },
+            { id: 'u28-4-3', before: 'We like', after: 'karaoke.', options: ['singing', 'sing', 'sang', 'sung'], answer: 'singing', fullEn: 'We like singing karaoke.', jp: '私たちはカラオケで歌うのが好きだ。' },
+            { id: 'u28-4-4', before: 'It will stop', after: 'tomorrow.', options: ['rain', 'to rain', 'raining', 'rained'], answer: 'raining', fullEn: 'It will stop raining tomorrow.', jp: '雨は明日にはやむだろう。' },
+            { id: 'u28-4-5', before: 'He practices', after: 'the violin every day.', options: ['play', 'playing', 'to play', 'played'], answer: 'playing', fullEn: 'He practices playing the violin every day.', jp: '彼は毎日バイオリンを弾く練習をする。' },
+            { id: 'u28-4-6', before: 'I considered', after: 'to the next station on foot.', options: ['go', 'to go', 'going', 'went'], answer: 'going', fullEn: 'I considered going to the next station on foot.', jp: '私は次の駅まで徒歩で行こうかと考えた。' }
+          ]
+        },
+        {
+          sectionTitle: '5. 前置詞の目的語になる動名詞 (Object of a Preposition)',
+          instruction: '次の日本文に合うように、空所に適切な語句をドロップダウンから選びなさい。',
+          items: [
+            { id: 'u28-5a-1', before: 'She is famous for', after: 'a beautiful voice.', options: ['have', 'having', 'to have', 'had'], answer: 'having', fullEn: 'She is famous for having a beautiful voice.', jp: '彼女は美しい声を持っていることで有名だ。' },
+            { id: 'u28-5a-2', before: 'My daughter is good at', after: 'a smartphone.', options: ['use', 'to use', 'using', 'used'], answer: 'using', fullEn: 'My daughter is good at using a smartphone.', jp: '私の娘はスマートフォンを使うのが上手だ。' },
+            { id: 'u28-5a-3', before: 'I’m interested in', after: 'World Heritage Sites.', options: ['visiting', 'visit', 'to visit', 'visited'], answer: 'visiting', fullEn: 'I’m interested in visiting World Heritage Sites.', jp: '私は世界遺産を訪れることに興味がある。' },
+            { id: 'u28-5a-4', before: 'He is proud of', after: 'a skillful doctor.', options: ['be', 'to be', 'being', 'been'], answer: 'being', fullEn: 'He is proud of being a skillful doctor.', jp: '彼は腕の良い医者であることを誇りに思っている。' },
+            { id: 'u28-5b-1', before: 'All of them', after: '.', options: ['were sure of winning the game', 'were winning sure of the game', 'sure were of winning the game', 'of winning were sure the game'], answer: 'were sure of winning the game', fullEn: 'All of them were sure of winning the game.', jp: '彼らはみんな，試合に勝つことを確信していた。' },
+            { id: 'u28-5b-2', before: 'Jack', after: '.', options: ['went out of the room without saying goodbye', 'without saying goodbye went out of the room', 'went without saying out of the room goodbye', 'out of the room went without goodbye saying'], answer: 'went out of the room without saying goodbye', fullEn: 'Jack went out of the room without saying goodbye.', jp: 'ジャックはさようならも言わずに部屋から出て行った。' },
+            { id: 'u28-5b-3', before: '', after: 'with her family.', options: ['Kate is fond of playing cards', 'Kate is playing fond of cards', 'Of playing cards Kate is fond', 'Fond of Kate is playing cards'], answer: 'Kate is fond of playing cards', fullEn: 'Kate is fond of playing cards with her family.', jp: 'ケイトは家族とトランプをするのが好きだ。' }
+          ]
+        }
+      ],
+
+      unit29: [
+        {
+          sectionTitle: '1. 動名詞の意味上の主語 (Sense Subject of a Gerund)',
+          instruction: '意味上の主語を加えた正しい英文（または適切な語句）をドロップダウンから選びなさい。',
+          items: [
+            { id: 'u29-1-1', before: 'They are sure of', after: 'the game.', options: ['our team winning', 'winning our team', 'to our team win', 'our team to win'], answer: 'our team winning', fullEn: 'They are sure of our team winning the game.', jp: '彼らは私たちのチームが試合に勝つことを確信している。' },
+            { id: 'u29-1-2', before: 'I can’t imagine', after: 'taking care of a baby.', options: ['Frank', 'to Frank', 'for Frank', 'Frank to'], answer: 'Frank', fullEn: 'I can’t imagine Frank taking care of a baby.', jp: '私はフランクが赤ちゃんの世話をしているところが想像できない。' },
+            { id: 'u29-1-3', before: 'Ms. Yoshida hates', after: 'late for school.', options: ['her students being', 'being her students', 'her students to be', 'for her students being'], answer: 'her students being', fullEn: 'Ms. Yoshida hates her students being late for school.', jp: '吉田先生は生徒たちが学校に遅刻するのを嫌う。' },
+            { id: 'u29-1-4', before: 'She is worried about', after: 'getting a cold.', options: ['her son', 'to her son', 'for her son', 'her son to'], answer: 'her son', fullEn: 'She is worried about her son getting a cold.', jp: '彼女は息子が風邪をひくのではないかと心配している。' },
+            { id: 'u29-1-5', before: 'Our mother doesn’t like', after: 'TV all day long.', options: ['our watching', 'we watching', 'watching us', 'to our watch'], answer: 'our watching', fullEn: 'Our mother doesn’t like our watching TV all day long.', jp: '私たちの母は私たちが一日中テレビを見るのが好きではない。' },
+            { id: 'u29-1-6', before: 'Would you mind', after: 'the bicycle?', options: ['my riding', 'I riding', 'riding I', 'to my ride'], answer: 'my riding', fullEn: 'Would you mind my riding the bicycle?', jp: '私がその自転車に乗ってもかまいませんか。' },
+            { id: 'u29-1-7', before: 'Ms. Brown is proud of', after: 'being a doctor.', options: ['her daughter', 'to her daughter', 'for her daughter', 'her daughter to'], answer: 'her daughter', fullEn: 'Ms. Brown is proud of her daughter being a doctor.', jp: 'ブラウンさんは娘が医者であることを誇りに思っている。' }
+          ]
+        },
+        {
+          sectionTitle: '2. 動名詞の否定形 (Negative Gerund: not / never + -ing)',
+          instruction: '次の日本文に合うように、正しい語順をドロップダウンから選びなさい。',
+          items: [
+            { id: 'u29-2-1', before: '', after: 'your health.', options: ['Not having breakfast is bad for', 'Having not breakfast is bad for', 'Is bad for not having breakfast', 'Not breakfast having is bad for'], answer: 'Not having breakfast is bad for', fullEn: 'Not having breakfast is bad for your health.', jp: '朝食を食べないのは健康に悪い。' },
+            { id: 'u29-2-2', before: '', after: '.', options: ['He insisted on not going there', 'He insisted not on going there', 'He not insisted on going there', 'He insisted on going not there'], answer: 'He insisted on not going there', fullEn: 'He insisted on not going there.', jp: '彼はそこに行かないと主張した。' },
+            { id: 'u29-2-3', before: '', after: '.', options: ['The important thing is never giving up', 'The important thing is giving never up', 'Never the important thing is giving up', 'The important thing never is giving up'], answer: 'The important thing is never giving up', fullEn: 'The important thing is never giving up.', jp: '大切なことは決してあきらめないことだ。' },
+            { id: 'u29-2-4', before: 'I’m', after: 'to you.', options: ['sorry for not being able to send a letter', 'sorry for being not able to send a letter', 'not sorry for being able to send a letter', 'sorry not for being able to send a letter'], answer: 'sorry for not being able to send a letter', fullEn: 'I’m sorry for not being able to send a letter to you.', jp: 'あなたに手紙を送ることができなくてごめんなさい。' }
+          ]
+        },
+        {
+          sectionTitle: '3. 動名詞の受動態 (Passive Gerund: being + 過去分詞)',
+          instruction: '次の日本文に合うように、空所に適切な受動態の動名詞をドロップダウンから選びなさい。',
+          items: [
+            { id: 'u29-3-1', before: 'He left the room without', after: 'by anybody.', options: ['seeing', 'being seen', 'having seen', 'to be seen'], answer: 'being seen', fullEn: 'He left the room without being seen by anybody.', jp: '彼はだれにも見られずにその部屋を出た。' },
+            { id: 'u29-3-2', before: 'Ms. Yamada likes', after: 'questions by the students.', options: ['asking', 'being asked', 'asked', 'to ask'], answer: 'being asked', fullEn: 'Ms. Yamada likes being asked questions by the students.', jp: '山田先生は生徒たちに質問されるのが好きだ。' },
+            { id: 'u29-3-3', before: 'Cindy doesn’t like', after: 'like a little child.', options: ['treating', 'treated', 'being treated', 'to treat'], answer: 'being treated', fullEn: 'Cindy doesn’t like being treated like a little child.', jp: 'シンディーは小さな子どものように扱われるのが好きではない。' },
+            { id: 'u29-3-4', before: 'The frog was afraid of', after: 'by the snake.', options: ['catching', 'caught', 'being caught', 'to be caught'], answer: 'being caught', fullEn: 'The frog was afraid of being caught by the snake.', jp: 'そのカエルは，ヘビに捕まるのを恐れていた。' },
+            { id: 'u29-3-5', before: 'I’m ashamed of', after: 'by my teacher.', options: ['scolding', 'being scolded', 'scolded', 'to scold'], answer: 'being scolded', fullEn: 'I’m ashamed of being scolded by my teacher.', jp: '私は先生に叱られるのが恥ずかしい。' },
+            { id: 'u29-3-6', before: 'They hate', after: '“gaijin”.', options: ['calling', 'called', 'being called', 'to call'], answer: 'being called', fullEn: 'They hate being called “gaijin”.', jp: '彼らは「外人」と呼ばれるのが嫌いだ。' }
+          ]
+        },
+        {
+          sectionTitle: '4. 動名詞の完了形 (Perfect Gerund: having + 過去分詞)',
+          instruction: '次の日本文に合うように、正しい語順をドロップダウンから選びなさい。',
+          items: [
+            { id: 'u29-4-1', before: '', after: 'when she was young.', options: ['My mother is proud of having been a teacher', 'My mother is having proud of been a teacher', 'Having been a teacher my mother is proud of', 'My mother proud is of having been a teacher'], answer: 'My mother is proud of having been a teacher', fullEn: 'My mother is proud of having been a teacher when she was young.', jp: '私の母は若いころ教師だったことに誇りをもっている。' },
+            { id: 'u29-4-2', before: '', after: 'yesterday.', options: ['Thank you for having come to see me', 'Thank you having for come to see me', 'For having come thank you to see me', 'Thank you for come having to see me'], answer: 'Thank you for having come to see me', fullEn: 'Thank you for having come to see me yesterday.', jp: '昨日は私に会いに来てくださってありがとうございます。' },
+            { id: 'u29-4-3', before: '', after: '.', options: ['He admitted having met her before', 'He having admitted met her before', 'He admitted met having her before', 'Having met her he admitted before'], answer: 'He admitted having met her before', fullEn: 'He admitted having met her before.', jp: '彼は彼女に以前会ったと認めた。' },
+            { id: 'u29-4-4', before: 'I’m sorry', after: 'last week.', options: ['for having been absent from the meeting', 'having been for absent from the meeting', 'for been having absent from the meeting', 'absent for having been from the meeting'], answer: 'for having been absent from the meeting', fullEn: 'I’m sorry for having been absent from the meeting last week.', jp: '先週は会議を欠席してしまって，申し訳ありません。' },
+            { id: 'u29-4-5', before: '', after: 'on games.', options: ['She regrets having spent so much time', 'She having regrets spent so much time', 'She regrets spent having so much time', 'Having spent she regrets so much time'], answer: 'She regrets having spent so much time', fullEn: 'She regrets having spent so much time on games.', jp: '彼女はゲームに時間をたくさん使ってしまったことを後悔している。' }
+          ]
+        }
+      ],
+
+      unit30: [
+        {
+          sectionTitle: '1. 動名詞と不定詞のどちらも続けることができる動詞 (Both Gerund & Infinitive)',
+          instruction: '上の文とほぼ同じ内容になるように、空所に適切な語句をドロップダウンから選びなさい。',
+          items: [
+            { id: 'u30-1-1', before: 'They will begin to study different subjects. ＝ They will begin', after: 'different subjects.', options: ['studying', 'study', 'studied', 'studies'], answer: 'studying', fullEn: 'They will begin studying different subjects.', jp: '彼らは異なる教科を勉強し始めるだろう。' },
+            { id: 'u30-1-2', before: 'We love to go camping in summer. ＝ We love', after: 'camping in summer.', options: ['going', 'go', 'went', 'gone'], answer: 'going', fullEn: 'We love going camping in summer.', jp: '私たちは夏にキャンプに行くのが大好きだ。' },
+            { id: 'u30-1-3', before: 'He hates his brother being noisy in the room. ＝ He hates his brother', after: 'noisy in the room.', options: ['to be', 'be', 'been', 'was'], answer: 'to be', fullEn: 'He hates his brother to be noisy in the room.', jp: '彼は弟が部屋で騒がしくするのを嫌う。' },
+            { id: 'u30-1-4', before: 'My sister prefers staying home on holidays. ＝ My sister prefers', after: 'home on holidays.', options: ['to stay', 'stay', 'stayed', 'stays'], answer: 'to stay', fullEn: 'My sister prefers to stay home on holidays.', jp: '私の姉は休日に家にいることを好む。' },
+            { id: 'u30-1-5', before: 'Cathy doesn’t like to use a computer. ＝ Cathy doesn’t like', after: 'a computer.', options: ['using', 'use', 'used', 'uses'], answer: 'using', fullEn: 'Cathy doesn’t like using a computer.', jp: 'キャシーはコンピュータを使うのが好きではない。' },
+            { id: 'u30-1-6', before: 'Let’s start making cookies together. ＝ Let’s start', after: 'cookies together.', options: ['to make', 'make', 'made', 'makes'], answer: 'to make', fullEn: 'Let’s start to make cookies together.', jp: '一緒にクッキーを作り始めましょう。' }
+          ]
+        },
+        {
+          sectionTitle: '2A. 動名詞のみをとる動詞 vs 不定詞のみをとる動詞 (選択問題)',
+          instruction: '動詞の性質（動名詞のみ vs 不定詞のみ）を判断し、空所に適切な形をドロップダウンから選びなさい。',
+          items: [
+            { id: 'u30-2a-1', before: 'The people enjoyed', after: 'the exciting game.', options: ['watching', 'to watch'], answer: 'watching', fullEn: 'The people enjoyed watching the exciting game.', jp: '人々はそのワクワクする試合を観戦して楽しんだ。' },
+            { id: 'u30-2a-2', before: 'We wanted', after: 'her new phone number.', options: ['knowing', 'to know'], answer: 'to know', fullEn: 'We wanted to know her new phone number.', jp: '私たちは彼女の新しい電話番号を知りたかった。' },
+            { id: 'u30-2a-3', before: 'The boys stopped', after: 'around the school.', options: ['running', 'to run'], answer: 'running', fullEn: 'The boys stopped running around the school.', jp: '少年たちは学校の周りを走り回るのをやめた。' },
+            { id: 'u30-2a-4', before: 'You must consider', after: 'alone in the near future.', options: ['living', 'to live'], answer: 'living', fullEn: 'You must consider living alone in the near future.', jp: 'あなたは近い将来一人で暮らすことをよく考えなければならない。' },
+            { id: 'u30-2a-5', before: 'I wish', after: 'a big family.', options: ['having', 'to have'], answer: 'to have', fullEn: 'I wish to have a big family.', jp: '私は大家族を持つことを望む。' },
+            { id: 'u30-2a-6', before: 'Melinda will learn', after: 'Japanese better.', options: ['speak', 'to speak', 'speaking'], answer: 'to speak', fullEn: 'Melinda will learn to speak Japanese better.', jp: 'メリンダはもっと上手に日本語を話せるようになるだろう。' },
+            { id: 'u30-2a-7', before: 'Jim gave up', after: 'for his glasses.', options: ['looking', 'to look'], answer: 'looking', fullEn: 'Jim gave up looking for his glasses.', jp: 'ジムは眼鏡を探すのをあきらめた。' },
+            { id: 'u30-2a-8', before: 'I decided', after: 'to his plan.', options: ['agreeing', 'to agree'], answer: 'to agree', fullEn: 'I decided to agree to his plan.', jp: '私は彼の計画に同意することに決めた。' },
+            { id: 'u30-2a-9', before: 'The bear managed', after: 'from a trap.', options: ['escaping', 'to escape'], answer: 'to escape', fullEn: 'The bear managed to escape from a trap.', jp: 'そのクマはなんとかわなから逃げ出した。' }
+          ]
+        },
+        {
+          sectionTitle: '2B. 動名詞のみ vs 不定詞のみ (語形変化問題)',
+          instruction: '日本文に合うように、空所に適切な動詞の形をドロップダウンから選びなさい。',
+          items: [
+            { id: 'u30-2b-1', before: 'Did you finish', after: 'your bags into the car?', options: ['putting', 'to put', 'put', 'puts'], answer: 'putting', fullEn: 'Did you finish putting your bags into the car?', jp: 'あなたは車にカバンを入れ終えましたか。' },
+            { id: 'u30-2b-2', before: 'Paul is considering', after: 'around the world.', options: ['traveling', 'to travel', 'travel', 'traveled'], answer: 'traveling', fullEn: 'Paul is considering traveling around the world.', jp: 'ポールは世界中を旅することをよく考えている。' },
+            { id: 'u30-2b-3', before: 'Do you mind', after: 'me with my homework?', options: ['helping', 'to help', 'help', 'helped'], answer: 'helping', fullEn: 'Do you mind helping me with my homework?', jp: '私の宿題を手伝っていただけませんか（手伝うのを嫌だと思いますか）。' },
+            { id: 'u30-2b-4', before: 'Billie hopes', after: 'in the major league.', options: ['to play', 'playing', 'play', 'played'], answer: 'to play', fullEn: 'Billie hopes to play in the major league.', jp: 'ビリーはメジャーリーグでプレーすることを望んでいる。' },
+            { id: 'u30-2b-5', before: 'My sister is practicing', after: 'the sewing machine.', options: ['using', 'to use', 'use', 'used'], answer: 'using', fullEn: 'My sister is practicing using the sewing machine.', jp: '私の姉はミシンを使う練習をしている。' },
+            { id: 'u30-2b-6', before: 'They promised', after: 'at the airport by five.', options: ['to arrive', 'arriving', 'arrive', 'arrived'], answer: 'to arrive', fullEn: 'They promised to arrive at the airport by five.', jp: '彼らは5時までに空港に到着することを約束した。' }
+          ]
+        },
+        {
+          sectionTitle: '3. 動名詞と不定詞で意味が変わる動詞 (Verbs that Change Meaning)',
+          instruction: '次の日本文の意味に合うように、空所に適切な語句をドロップダウンから選びなさい。',
+          items: [
+            { id: 'u30-3-1', before: 'Do you remember', after: 'the door before we left?', options: ['locking', 'to lock'], answer: 'locking', fullEn: 'Do you remember locking the door before we left?', jp: '私たちが出発する前にドアにカギをかけたことをあなたは覚えていますか。' },
+            { id: 'u30-3-2', before: 'Remember', after: 'off the TV before going to bed.', options: ['turning', 'to turn'], answer: 'to turn', fullEn: 'Remember to turn off the TV before going to bed.', jp: '寝る前にテレビを消すことを覚えておいて。' },
+            { id: 'u30-3-3', before: 'I tried', after: 'my aunt in Paris, but I didn’t have enough time.', options: ['meeting', 'to meet'], answer: 'to meet', fullEn: 'I tried to meet my aunt in Paris, but I didn’t have enough time.', jp: '私はパリでおばに会おうと試みたが，十分な時間がなかった。' },
+            { id: 'u30-3-4', before: 'I tried', after: 'natto, and I liked it.', options: ['eating', 'to eat'], answer: 'eating', fullEn: 'I tried eating natto, and I liked it.', jp: '私は試しに納豆を食べてみて，それが気にいった。' },
+            { id: 'u30-3-5', before: 'Have you forgot', after: 'me the book?', options: ['giving', 'to give'], answer: 'giving', fullEn: 'Have you forgot giving me the book?', jp: 'あなたは私にその本をくれたのを忘れたのですか。' },
+            { id: 'u30-3-6', before: 'Don’t forget', after: 'in at the library.', options: ['dropping', 'to drop'], answer: 'to drop', fullEn: 'Don’t forget to drop in at the library.', jp: '図書館に立ち寄ることを忘れないで。' },
+            { id: 'u30-3-7', before: 'They stopped', after: 'when they saw me.', options: ['talking', 'to talk'], answer: 'talking', fullEn: 'They stopped talking when they saw me.', jp: '彼らは私を見て，話すのをやめた。' },
+            { id: 'u30-3-8', before: 'The man stopped', after: 'at a map.', options: ['looking', 'to look'], answer: 'to look', fullEn: 'The man stopped to look at a map.', jp: 'その男性は地図を見るために立ち止まった。' }
+          ]
+        }
+      ]
+    };
+
+    const unitScores = { unit28: {}, unit29: {}, unit30: {} };
+
+    function renderUnitProblems(unitKey) {
+      const container = document.getElementById('problems-' + unitKey);
+      const sections = unitProblemsData[unitKey];
+      let html = '';
+
+      sections.forEach((sec, sIdx) => {
+        html += `
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+            <div class="border-b border-slate-100 pb-3">
+              <h3 class="text-lg font-extrabold text-slate-900">${sec.sectionTitle}</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${sec.instruction}</p>
+            </div>
+            <div class="space-y-3">
+        `;
+
+        sec.items.forEach((item, iIdx) => {
+          // Build select options without hints
+          const optsHtml = item.options.map(opt => `<option value="${opt.replace(/"/g, '&quot;')}">${opt}</option>`).join('');
+          html += `
+            <div id="card-${item.id}" class="p-4 rounded-xl bg-slate-50 border border-slate-200 transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex-1 space-y-1.5">
+                  <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-semibold text-slate-900">
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs font-bold">${iIdx + 1}</span>
+                    <span>${item.before}</span>
+                    <select onchange="checkUnitAnswer('${unitKey}', '${item.id}', this.value, '${item.answer.replace(/'/g, "\\'")}')"
+                            class="problem-select px-3 py-1.5 rounded-lg border-2 border-slate-300 bg-white text-slate-900 font-bold text-sm focus:border-blue-600 outline-none cursor-pointer">
+                      <option value="">-- 選択 --</option>
+                      ${optsHtml}
+                    </select>
+                    <span>${item.after}</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-600 pl-8">🇯🇵 ${item.jp}</p>
+                </div>
+
+                <div class="flex items-center gap-2 self-end sm:self-center">
+                  <span id="badge-${item.id}" class="text-xs font-extrabold px-2.5 py-1 rounded-lg"></span>
+                  <button onclick="speakText('${item.fullEn.replace(/'/g, "\\'")}')" class="audio-btn w-9 h-9 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shadow" title="英文を聞く">
+                    🔊
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+        html += `</div></div>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function checkUnitAnswer(unitKey, itemId, selected, correct) {
+      const card = document.getElementById('card-' + itemId);
+      const badge = document.getElementById('badge-' + itemId);
+      if (!selected) {
+        card.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200 transition-colors';
+        badge.textContent = '';
+        badge.className = 'text-xs font-extrabold px-2.5 py-1 rounded-lg';
+        delete unitScores[unitKey][itemId];
+      } else if (selected === correct) {
+        card.className = 'p-4 rounded-xl bg-emerald-50 border-2 border-emerald-400 transition-colors';
+        badge.textContent = '⭕ 正解！ Correct';
+        badge.className = 'text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-600 text-white';
+        unitScores[unitKey][itemId] = true;
+      } else {
+        card.className = 'p-4 rounded-xl bg-rose-50 border-2 border-rose-400 transition-colors';
+        badge.textContent = '❌ 不正解 Incorrect';
+        badge.className = 'text-xs font-extrabold px-2.5 py-1 rounded-lg bg-rose-600 text-white';
+        unitScores[unitKey][itemId] = false;
+      }
+
+      const total = unitProblemsData[unitKey].reduce((acc, s) => acc + s.items.length, 0);
+      const correctCount = Object.values(unitScores[unitKey]).filter(Boolean).length;
+      document.getElementById('score-' + unitKey).textContent = `${correctCount} / ${total}`;
+    }
+
+    // ---------------------------------------------------------
+    // 4. INTERACTIVE GAMES LOGIC
+    // ---------------------------------------------------------
+    function selectGame(gameKey) {
+      ['sorter', 'vocab', 'builder'].forEach(k => {
+        document.getElementById('game-panel-' + k).classList.add('hidden');
+        const btn = document.getElementById('btn-game-' + k);
+        btn.className = 'game-tab-btn p-4 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-bold text-left shadow-sm transition';
+      });
+      document.getElementById('game-panel-' + gameKey).classList.remove('hidden');
+      const active = document.getElementById('btn-game-' + gameKey);
+      active.className = 'game-tab-btn p-4 rounded-2xl bg-emerald-600 text-white font-bold text-left shadow-md transition';
+    }
+
+    // GAME 1: Gerund-only vs Infinitive-only Verbs
+    const game1Verbs = [
+      { verb: 'enjoy', meaning: '〜を楽しむ', type: 'gerund', ex: 'We enjoyed swimming in the pool.' },
+      { verb: 'finish', meaning: '〜し終える', type: 'gerund', ex: 'My sister finished cleaning the room.' },
+      { verb: 'stop', meaning: '〜するのをやめる', type: 'gerund', ex: 'It will stop raining tomorrow.' },
+      { verb: 'practice', meaning: '〜する練習をする', type: 'gerund', ex: 'He practices playing the violin.' },
+      { verb: 'consider', meaning: '〜することをよく考える', type: 'gerund', ex: 'I considered going on foot.' },
+      { verb: 'mind', meaning: '〜するのを嫌だと思う', type: 'gerund', ex: 'Do you mind helping me?' },
+      { verb: 'give up', meaning: '〜するのをあきらめる', type: 'gerund', ex: 'Jim gave up looking for his glasses.' },
+      { verb: 'admit', meaning: '〜したことを認める', type: 'gerund', ex: 'He admitted having met her.' },
+      { verb: 'want', meaning: '〜したいと思う', type: 'infinitive', ex: 'We wanted to know her phone number.' },
+      { verb: 'wish', meaning: '〜することを望む', type: 'infinitive', ex: 'I wish to have a big family.' },
+      { verb: 'hope', meaning: '〜することを望む', type: 'infinitive', ex: 'Billie hopes to play in the major league.' },
+      { verb: 'decide', meaning: '〜することを決める', type: 'infinitive', ex: 'I decided to agree to his plan.' },
+      { verb: 'promise', meaning: '〜することを約束する', type: 'infinitive', ex: 'They promised to arrive by five.' },
+      { verb: 'learn', meaning: '〜できるようになる', type: 'infinitive', ex: 'Melinda will learn to speak Japanese.' },
+      { verb: 'manage', meaning: 'なんとか〜する', type: 'infinitive', ex: 'The bear managed to escape from a trap.' }
+    ];
+    let g1Index = 0, g1Score = 0, g1Streak = 0;
+
+    function loadGame1() {
+      const item = game1Verbs[g1Index % game1Verbs.length];
+      document.getElementById('g1-verb').textContent = item.verb;
+      document.getElementById('g1-meaning').textContent = item.meaning;
+    }
+
+    function answerGame1(choice) {
+      const item = game1Verbs[g1Index % game1Verbs.length];
+      const fb = document.getElementById('g1-feedback');
+      if (choice === item.type) {
+        g1Score += 10;
+        g1Streak++;
+        fb.innerHTML = `
+          <div class="bg-emerald-50 border border-emerald-300 text-emerald-900 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold animate-pop">
+            ⭕ 正解！ <strong>${item.verb}</strong> は「${item.type === 'gerund' ? '動名詞のみ (-ing)' : '不定詞のみ (to V)'}」をとります。<br>
+            <span class="font-normal text-emerald-700">例文: ${item.ex}</span>
+          </div>`;
+        speakText(item.ex);
+      } else {
+        g1Streak = 0;
+        fb.innerHTML = `
+          <div class="bg-rose-50 border border-rose-300 text-rose-900 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold animate-pop">
+            ❌ 残念！ <strong>${item.verb}</strong>（${item.meaning}）は「${item.type === 'gerund' ? '動名詞のみ (-ing)' : '不定詞のみ (to V)'}」です。<br>
+            <span class="font-normal text-rose-700">例文: ${item.ex}</span>
+          </div>`;
+      }
+      document.getElementById('g1-score').textContent = g1Score;
+      document.getElementById('g1-streak').textContent = g1Streak + ' 🔥';
+      g1Index++;
+      loadGame1();
+    }
+
+    // GAME 2: Vocabulary & Idiom Speed Match
+    const game2Questions = [
+      { jp: '〜することを誇りに思っている', correct: 'be proud of ~ing', opts: ['be proud of ~ing', 'be famous for ~ing', 'be afraid of ~ing', 'be fond of ~ing'] },
+      { jp: '〜することを楽しみに待つ', correct: 'look forward to ~ing', opts: ['look forward to ~ing', 'insist on ~ing', 'give up ~ing', 'be good at ~ing'] },
+      { jp: '〜することを主張する', correct: 'insist on ~ing', opts: ['insist on ~ing', 'be ashamed of ~ing', 'be interested in ~ing', 'manage to do'] },
+      { jp: '〜することを恥ずかしく思う', correct: 'be ashamed of ~ing', opts: ['be ashamed of ~ing', 'be sure of ~ing', 'be worried about ~ing', 'consider ~ing'] },
+      { jp: '試しに〜してみる', correct: 'try ~ing', opts: ['try ~ing', 'try to do', 'stop to do', 'forget to do'] },
+      { jp: '〜するために立ち止まる', correct: 'stop to do', opts: ['stop to do', 'stop ~ing', 'remember ~ing', 'finish ~ing'] },
+      { jp: '〜したことを覚えている', correct: 'remember ~ing', opts: ['remember ~ing', 'remember to do', 'forget to do', 'promise to do'] },
+      { jp: '〜することを好む', correct: 'prefer ~ing', opts: ['prefer ~ing', 'mind ~ing', 'avoid ~ing', 'admit ~ing'] }
+    ];
+    let g2Idx = 0, g2Score = 0;
+
+    function loadGame2() {
+      const q = game2Questions[g2Idx % game2Questions.length];
+      document.getElementById('g2-prompt').textContent = q.jp;
+      const shuffled = [...q.opts].sort(() => Math.random() - 0.5);
+      document.getElementById('g2-options').innerHTML = shuffled.map(o => `
+        <button onclick="checkGame2('${o.replace(/'/g, "\\'")}')" class="p-3.5 rounded-xl bg-slate-100 hover:bg-blue-600 hover:text-white text-slate-800 font-bold text-sm border border-slate-200 transition">
+          ${o}
+        </button>
+      `).join('');
+    }
+
+    function checkGame2(selected) {
+      const q = game2Questions[g2Idx % game2Questions.length];
+      const fb = document.getElementById('g2-feedback');
+      if (selected === q.correct) {
+        g2Score += 10;
+        document.getElementById('g2-score').textContent = g2Score;
+        fb.innerHTML = `<span class="inline-block px-4 py-2 rounded-xl bg-emerald-100 text-emerald-800 font-bold text-sm">⭕ 正解！ ${q.correct}</span>`;
+        speakText(q.correct.replace('~ing', 'doing'));
+        g2Idx++;
+        setTimeout(() => { fb.innerHTML = ''; loadGame2(); }, 900);
+      } else {
+        fb.innerHTML = `<span class="inline-block px-4 py-2 rounded-xl bg-rose-100 text-rose-800 font-bold text-sm">❌ 不正解！もう一度選んでみよう。</span>`;
+      }
+    }
+
+    // GAME 3: Sentence Builder
+    const game3Puzzles = [
+      { jp: '朝食を食べないのは健康に悪い。', words: ['Not', 'having', 'breakfast', 'is', 'bad', 'for', 'your', 'health.'] },
+      { jp: '彼はだれにも見られずにその部屋を出た。', words: ['He', 'left', 'the', 'room', 'without', 'being', 'seen', 'by', 'anybody.'] },
+      { jp: '彼は彼女に以前会ったと認めた。', words: ['He', 'admitted', 'having', 'met', 'her', 'before.'] },
+      { jp: '大切なことは決してあきらめないことだ。', words: ['The', 'important', 'thing', 'is', 'never', 'giving', 'up.'] }
+    ];
+    let g3Idx = 0, g3Score = 0, g3Selected = [];
+
+    function loadGame3() {
+      const p = game3Puzzles[g3Idx % game3Puzzles.length];
+      document.getElementById('g3-jp').textContent = p.jp;
+      g3Selected = [];
+      renderGame3Slots();
+    }
+
+    function renderGame3Slots() {
+      const p = game3Puzzles[g3Idx % game3Puzzles.length];
+      const ansBox = document.getElementById('g3-answer-box');
+      const bankBox = document.getElementById('g3-word-bank');
+
+      ansBox.innerHTML = g3Selected.length === 0
+        ? '<span class="text-xs text-slate-400">下の単語をタップして並べてください...</span>'
+        : g3Selected.map((w, idx) => `<button onclick="removeGame3Word(${idx})" class="px-3 py-1.5 rounded-lg bg-purple-600 text-white font-bold text-sm shadow">${w}</button>`).join('');
+
+      const remaining = [...p.words];
+      g3Selected.forEach(w => {
+        const i = remaining.indexOf(w);
+        if (i > -1) remaining.splice(i, 1);
+      });
+      const shuffled = remaining.sort(() => Math.random() - 0.5);
+      bankBox.innerHTML = shuffled.map(w => `<button onclick="addGame3Word('${w.replace(/'/g, "\\'")}')" class="px-3.5 py-2 rounded-xl bg-white hover:bg-purple-50 border border-slate-300 text-slate-800 font-bold text-sm shadow-sm">${w}</button>`).join('');
+    }
+
+    function addGame3Word(w) { g3Selected.push(w); renderGame3Slots(); }
+    function removeGame3Word(idx) { g3Selected.splice(idx, 1); renderGame3Slots(); }
+    function resetGame3Current() { g3Selected = []; document.getElementById('g3-feedback').innerHTML = ''; renderGame3Slots(); }
+
+    function checkGame3() {
+      const p = game3Puzzles[g3Idx % game3Puzzles.length];
+      const attempt = g3Selected.join(' ');
+      const target = p.words.join(' ');
+      const fb = document.getElementById('g3-feedback');
+      if (attempt === target) {
+        g3Score++;
+        document.getElementById('g3-score').textContent = g3Score;
+        fb.innerHTML = `<div class="p-3 rounded-xl bg-emerald-100 text-emerald-900 font-bold text-sm">⭕ 完璧です！ "${target}"</div>`;
+        speakText(target);
+        g3Idx++;
+        setTimeout(() => { fb.innerHTML = ''; loadGame3(); }, 1500);
+      } else {
+        fb.innerHTML = `<div class="p-3 rounded-xl bg-rose-100 text-rose-900 font-bold text-sm">❌ 語順が違います。もう一度確認してみよう！</div>`;
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 5. MOCK EXAM (模擬試験 - 60 QUESTIONS = 100 POINTS TOTAL)
+    //    40 x 2-point questions (80 pts) + 20 x 1-point questions (20 pts) = 100 pts
+    //    Maximum 2 attempts per question; immediate prompt on 1st wrong attempt
+    // ---------------------------------------------------------
+    const mockExamQuestions = [
+      // 40 x 2-point questions (80 points)
+      { pts: 2, q: '（　　）pictures is a lot of fun. （写真を撮ることはとても楽しい。）', opts: ['Take', 'Taking', 'Taken', 'To taking'], ans: 'Taking', full: 'Taking pictures is a lot of fun.' },
+      { pts: 2, q: '（　　）too fast is dangerous. （スピードを出しすぎて運転することは危険だ。）', opts: ['Drive', 'Driven', 'Driving', 'Drives'], ans: 'Driving', full: 'Driving too fast is dangerous.' },
+      { pts: 2, q: 'Koji’s hobby is（　　）model planes. （コウジの趣味は模型飛行機を作ることだ。）', opts: ['make', 'making', 'made', 'makes'], ans: 'making', full: 'Koji’s hobby is making model planes.' },
+      { pts: 2, q: 'Their work is（　　）out the project. （彼らの仕事はその計画を実行することだ。）', opts: ['carry', 'carried', 'carrying', 'carries'], ans: 'carrying', full: 'Their work is carrying out the project.' },
+      { pts: 2, q: 'Jim and I enjoyed（　　）in the pool after school. （ジムと私は放課後プールで泳いで楽しんだ。）', opts: ['swim', 'to swim', 'swimming', 'swam'], ans: 'swimming', full: 'Jim and I enjoyed swimming in the pool after school.' },
+      { pts: 2, q: 'My sister finished（　　）the room. （私の姉はその部屋を掃除し終えた。）', opts: ['clean', 'to clean', 'cleaning', 'cleaned'], ans: 'cleaning', full: 'My sister finished cleaning the room.' },
+      { pts: 2, q: 'It will stop（　　）tomorrow. （雨は明日にはやむだろう。）', opts: ['rain', 'to rain', 'raining', 'rained'], ans: 'raining', full: 'It will stop raining tomorrow.' },
+      { pts: 2, q: 'He practices（　　）the violin every day. （彼は毎日バイオリンを弾く練習をする。）', opts: ['play', 'playing', 'to play', 'played'], ans: 'playing', full: 'He practices playing the violin every day.' },
+      { pts: 2, q: 'I considered（　　）to the next station on foot. （私は次の駅まで徒歩で行こうかと考えた。）', opts: ['go', 'to go', 'going', 'went'], ans: 'going', full: 'I considered going to the next station on foot.' },
+      { pts: 2, q: 'She is famous for（　　）a beautiful voice. （彼女は美しい声を持っていることで有名だ。）', opts: ['have', 'having', 'to have', 'had'], ans: 'having', full: 'She is famous for having a beautiful voice.' },
+      { pts: 2, q: 'My daughter is good at（　　）a smartphone. （私の娘はスマートフォンを使うのが上手だ。）', opts: ['use', 'to use', 'using', 'used'], ans: 'using', full: 'My daughter is good at using a smartphone.' },
+      { pts: 2, q: 'I’m interested in（　　）World Heritage Sites. （私は世界遺産を訪れることに興味がある。）', opts: ['visit', 'to visit', 'visiting', 'visited'], ans: 'visiting', full: 'I’m interested in visiting World Heritage Sites.' },
+      { pts: 2, q: 'Jack went out of the room without（　　）goodbye. （ジャックはさようならも言わずに部屋から出て行った。）', opts: ['say', 'saying', 'to say', 'said'], ans: 'saying', full: 'Jack went out of the room without saying goodbye.' },
+      { pts: 2, q: 'Kate is fond of（　　）cards with her family. （ケイトは家族とトランプをするのが好きだ。）', opts: ['play', 'playing', 'to play', 'played'], ans: 'playing', full: 'Kate is fond of playing cards with her family.' },
+      { pts: 2, q: 'They are sure of（　　）the game. （彼らは私たちのチームが試合に勝つことを確信している。）', opts: ['our team winning', 'winning our team', 'our team to win', 'to win our team'], ans: 'our team winning', full: 'They are sure of our team winning the game.' },
+      { pts: 2, q: 'Ms. Yoshida hates（　　）late for school. （吉田先生は生徒たちが学校に遅刻するのを嫌う。）', opts: ['her students being', 'being her students', 'her students to be', 'for her students be'], ans: 'her students being', full: 'Ms. Yoshida hates her students being late for school.' },
+      { pts: 2, q: 'Would you mind（　　）the bicycle? （私がその自転車に乗ってもかまいませんか。）', opts: ['my riding', 'I riding', 'riding I', 'to my ride'], ans: 'my riding', full: 'Would you mind my riding the bicycle?' },
+      { pts: 2, q: '（　　）breakfast is bad for your health. （朝食を食べないのは健康に悪い。）', opts: ['Not having', 'Having not', 'No having', 'Not to having'], ans: 'Not having', full: 'Not having breakfast is bad for your health.' },
+      { pts: 2, q: 'He insisted on（　　）there. （彼はそこに行かないと主張した。）', opts: ['not going', 'going not', 'not go', 'to not going'], ans: 'not going', full: 'He insisted on not going there.' },
+      { pts: 2, q: 'The important thing is（　　）up. （大切なことは決してあきらめないことだ。）', opts: ['never giving', 'giving never', 'never give', 'to never giving'], ans: 'never giving', full: 'The important thing is never giving up.' },
+      { pts: 2, q: 'I’m sorry for（　　）able to send a letter to you. （あなたに手紙を送ることができなくてごめんなさい。）', opts: ['not being', 'being not', 'not be', 'no being'], ans: 'not being', full: 'I’m sorry for not being able to send a letter to you.' },
+      { pts: 2, q: 'He left the room without（　　）by anybody. （彼はだれにも見られずにその部屋を出た。）', opts: ['seeing', 'being seen', 'having seen', 'to be seen'], ans: 'being seen', full: 'He left the room without being seen by anybody.' },
+      { pts: 2, q: 'Ms. Yamada likes（　　）questions by the students. （山田先生は生徒たちに質問されるのが好きだ。）', opts: ['asking', 'being asked', 'asked', 'to asking'], ans: 'being asked', full: 'Ms. Yamada likes being asked questions by the students.' },
+      { pts: 2, q: 'Cindy doesn’t like（　　）like a little child. （シンディーは小さな子どものように扱われるのが好きではない。）', opts: ['treating', 'treated', 'being treated', 'to treating'], ans: 'being treated', full: 'Cindy doesn’t like being treated like a little child.' },
+      { pts: 2, q: 'The frog was afraid of（　　）by the snake. （そのカエルはヘビに捕まるのを恐れていた。）', opts: ['catching', 'caught', 'being caught', 'to catch'], ans: 'being caught', full: 'The frog was afraid of being caught by the snake.' },
+      { pts: 2, q: 'My mother is proud of（　　）a teacher when she was young. （私の母は若いころ教師だったことに誇りをもっている。）', opts: ['having been', 'being having', 'have been', 'to having been'], ans: 'having been', full: 'My mother is proud of having been a teacher when she was young.' },
+      { pts: 2, q: 'Thank you for（　　）to see me yesterday. （昨日は私に会いに来てくださってありがとうございます。）', opts: ['having come', 'come having', 'having came', 'to have come'], ans: 'having come', full: 'Thank you for having come to see me yesterday.' },
+      { pts: 2, q: 'He admitted（　　）her before. （彼は彼女に以前会ったと認めた。）', opts: ['having met', 'met having', 'have met', 'to meet'], ans: 'having met', full: 'He admitted having met her before.' },
+      { pts: 2, q: 'She regrets（　　）so much time on games. （彼女はゲームに時間をたくさん使ってしまったことを後悔している。）', opts: ['having spent', 'spent having', 'have spent', 'to spend'], ans: 'having spent', full: 'She regrets having spent so much time on games.' },
+      { pts: 2, q: 'We wanted（　　）her new phone number. （私たちは彼女の新しい電話番号を知りたかった。）', opts: ['knowing', 'to know', 'know', 'knew'], ans: 'to know', full: 'We wanted to know her new phone number.' },
+      { pts: 2, q: 'You must consider（　　）alone in the near future. （あなたは近い将来一人で暮らすことをよく考えなければならない。）', opts: ['living', 'to live', 'live', 'lived'], ans: 'living', full: 'You must consider living alone in the near future.' },
+      { pts: 2, q: 'I wish（　　）a big family. （私は大家族を持つことを望む。）', opts: ['having', 'to have', 'have', 'had'], ans: 'to have', full: 'I wish to have a big family.' },
+      { pts: 2, q: 'Melinda will learn（　　）Japanese better. （メリンダはもっと上手に日本語を話せるようになるだろう。）', opts: ['speaking', 'to speak', 'speak', 'spoke'], ans: 'to speak', full: 'Melinda will learn to speak Japanese better.' },
+      { pts: 2, q: 'Jim gave up（　　）for his glasses. （ジムは眼鏡を探すのをあきらめた。）', opts: ['looking', 'to look', 'look', 'looked'], ans: 'looking', full: 'Jim gave up looking for his glasses.' },
+      { pts: 2, q: 'I decided（　　）to his plan. （私は彼の計画に同意することに決めた。）', opts: ['agreeing', 'to agree', 'agree', 'agreed'], ans: 'to agree', full: 'I decided to agree to his plan.' },
+      { pts: 2, q: 'The bear managed（　　）from a trap. （そのクマはなんとかわなから逃げ出した。）', opts: ['escaping', 'to escape', 'escape', 'escaped'], ans: 'to escape', full: 'The bear managed to escape from a trap.' },
+      { pts: 2, q: 'Do you remember（　　）the door before we left? （出発する前にドアにカギをかけたことを覚えていますか。）', opts: ['locking', 'to lock', 'lock', 'locked'], ans: 'locking', full: 'Do you remember locking the door before we left?' },
+      { pts: 2, q: 'Remember（　　）off the TV before going to bed. （寝る前にテレビを消すことを覚えておいて。）', opts: ['turning', 'to turn', 'turn', 'turned'], ans: 'to turn', full: 'Remember to turn off the TV before going to bed.' },
+      { pts: 2, q: 'I tried（　　）natto, and I liked it. （私は試しに納豆を食べてみて，それが気にいった。）', opts: ['eating', 'to eat', 'eat', 'ate'], ans: 'eating', full: 'I tried eating natto, and I liked it.' },
+      { pts: 2, q: 'The man stopped（　　）at a map. （その男性は地図を見るために立ち止まった。）', opts: ['looking', 'to look', 'look', 'looked'], ans: 'to look', full: 'The man stopped to look at a map.' },
+
+      // 20 x 1-point questions (20 points) -> Total = 80 + 20 = 100 points
+      { pts: 1, q: '「Mr. Brown’s work is <u>teaching</u> children English.」の下線部は？', opts: ['動名詞', '現在分詞'], ans: '動名詞', full: 'Mr. Brown’s work is teaching children English.' },
+      { pts: 1, q: '「Mr. Brown is <u>teaching</u> children English.」の下線部は？', opts: ['動名詞', '現在分詞'], ans: '現在分詞', full: 'Mr. Brown is teaching children English.' },
+      { pts: 1, q: '「She is <u>running</u> along the street.」の下線部は？', opts: ['動名詞', '現在分詞'], ans: '現在分詞', full: 'She is running along the street.' },
+      { pts: 1, q: '「Her daily habit is <u>running</u> along the street.」の下線部は？', opts: ['動名詞', '現在分詞'], ans: '動名詞', full: 'Her daily habit is running along the street.' },
+      { pts: 1, q: '（　　）the world is difficult. （世界を変えることは難しい。）', opts: ['Change', 'Changing'], ans: 'Changing', full: 'Changing the world is difficult.' },
+      { pts: 1, q: '（　　）languages is interesting. （言語を学ぶことはおもしろい。）', opts: ['Learn', 'Learning'], ans: 'Learning', full: 'Learning languages is interesting.' },
+      { pts: 1, q: 'Her job is（　　）flowers. （彼女の仕事は花を売ることだ。）', opts: ['sell', 'selling'], ans: 'selling', full: 'Her job is selling flowers.' },
+      { pts: 1, q: 'He is proud of（　　）a skillful doctor. （彼は腕の良い医者であることを誇りに思っている。）', opts: ['be', 'being'], ans: 'being', full: 'He is proud of being a skillful doctor.' },
+      { pts: 1, q: 'I’m ashamed of（　　）by my teacher. （私は先生に叱られるのが恥ずかしい。）', opts: ['scolding', 'being scolded'], ans: 'being scolded', full: 'I’m ashamed of being scolded by my teacher.' },
+      { pts: 1, q: 'They hate（　　）“gaijin”. （彼らは「外人」と呼ばれるのが嫌いだ。）', opts: ['calling', 'being called'], ans: 'being called', full: 'They hate being called gaijin.' },
+      { pts: 1, q: 'They will begin（　　）different subjects. （彼らは異なる教科を勉強し始めるだろう。）', opts: ['studying', 'study'], ans: 'studying', full: 'They will begin studying different subjects.' },
+      { pts: 1, q: 'We love（　　）camping in summer. （私たちは夏にキャンプに行くのが大好きだ。）', opts: ['going', 'go'], ans: 'going', full: 'We love going camping in summer.' },
+      { pts: 1, q: 'My sister prefers（　　）home on holidays. （私の姉は休日に家にいることを好む。）', opts: ['to stay', 'stay'], ans: 'to stay', full: 'My sister prefers to stay home on holidays.' },
+      { pts: 1, q: 'Cathy doesn’t like（　　）a computer. （キャシーはコンピュータを使うのが好きではない。）', opts: ['using', 'use'], ans: 'using', full: 'Cathy doesn’t like using a computer.' },
+      { pts: 1, q: 'The people enjoyed（　　）the exciting game. （人々はその試合を観戦して楽しんだ。）', opts: ['watching', 'to watch'], ans: 'watching', full: 'The people enjoyed watching the exciting game.' },
+      { pts: 1, q: 'Did you finish（　　）your bags into the car? （車にカバンを入れ終えましたか。）', opts: ['putting', 'to put'], ans: 'putting', full: 'Did you finish putting your bags into the car?' },
+      { pts: 1, q: 'Billie hopes（　　）in the major league. （ビリーはメジャーリーグでプレーすることを望んでいる。）', opts: ['to play', 'playing'], ans: 'to play', full: 'Billie hopes to play in the major league.' },
+      { pts: 1, q: 'They promised（　　）at the airport by five. （彼らは5時までに空港に到着することを約束した。）', opts: ['to arrive', 'arriving'], ans: 'to arrive', full: 'They promised to arrive at the airport by five.' },
+      { pts: 1, q: 'Have you forgot（　　）me the book? （私にその本をくれたのを忘れたのですか。）', opts: ['giving', 'to give'], ans: 'giving', full: 'Have you forgot giving me the book?' },
+      { pts: 1, q: 'Don’t forget（　　）in at the library. （図書館に立ち寄ることを忘れないで。）', opts: ['to drop', 'dropping'], ans: 'to drop', full: 'Don’t forget to drop in at the library.' }
+    ];
+
+    // State per question: { attempts: 0, solved: false, earned: 0 }
+    const examState = {};
+
+    function startMockExam() {
+      const name = document.getElementById('student-name').value.trim();
+      const cls = document.getElementById('student-class').value.trim();
+      const num = document.getElementById('student-number').value.trim();
+
+      if (!name || !cls || !num) {
+        showToast('⚠️ 氏名・クラス・出席番号をすべて入力してください！');
+        return;
+      }
+
+      document.getElementById('disp-name').textContent = name;
+      document.getElementById('disp-class').textContent = cls;
+      document.getElementById('disp-number').textContent = num;
+
+      document.getElementById('exam-registration').classList.add('hidden');
+      document.getElementById('exam-active-area').classList.remove('hidden');
+
+      renderMockExamQuestions();
+      showToast('📝 模擬試験を開始しました！全60問・100点満点です。');
+    }
+
+    function renderMockExamQuestions() {
+      const container = document.getElementById('exam-questions-container');
+      container.innerHTML = mockExamQuestions.map((item, idx) => {
+        examState[idx] = { attempts: 0, solved: false, earned: 0 };
+        const optsHtml = item.opts.map(o => `<option value="${o.replace(/"/g, '&quot;')}">${o}</option>`).join('');
+        return `
+          <div id="ex-card-${idx}" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm transition">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1.5 flex-1">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md bg-slate-800 text-white text-xs font-extrabold">問 ${idx + 1}</span>
+                  <span class="px-2 py-0.5 rounded-md ${item.pts === 2 ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800'} text-xs font-bold">${item.pts}点問題</span>
+                  <span id="ex-tries-${idx}" class="text-xs font-bold text-slate-400">残り解答回数: 2回</span>
+                </div>
+                <p class="text-sm sm:text-base font-bold text-slate-900">${item.q}</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="ex-sel-${idx}" onchange="handleExamSelect(${idx}, this.value)" class="problem-select px-3 py-2 rounded-xl border-2 border-slate-300 bg-slate-50 font-bold text-sm text-slate-900 focus:border-amber-500 outline-none">
+                  <option value="">-- 解答を選択 --</option>
+                  ${optsHtml}
+                </select>
+                <button onclick="speakText('${item.full.replace(/'/g, "\\'")}')" class="audio-btn w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center shadow" title="音声を聞く">🔊</button>
+              </div>
+            </div>
+            <div id="ex-fb-${idx}" class="mt-2 text-xs font-bold"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleExamSelect(idx, selected) {
+      if (!selected) return;
+      const st = examState[idx];
+      const item = mockExamQuestions[idx];
+      const selEl = document.getElementById('ex-sel-' + idx);
+      const cardEl = document.getElementById('ex-card-' + idx);
+      const fbEl = document.getElementById('ex-fb-' + idx);
+      const triesEl = document.getElementById('ex-tries-' + idx);
+
+      if (st.solved || st.attempts >= 2) return;
+
+      st.attempts++;
+
+      if (selected === item.ans) {
+        st.solved = true;
+        st.earned = item.pts;
+        selEl.disabled = true;
+        cardEl.className = 'bg-emerald-50/80 rounded-2xl p-4 sm:p-5 border-2 border-emerald-400 shadow-sm';
+        triesEl.textContent = '解答完了';
+        triesEl.className = 'text-xs font-bold text-emerald-700';
+        fbEl.innerHTML = `<span class="text-emerald-700">⭕ 正解！（+${item.pts}点獲得）</span>`;
+      } else {
+        if (st.attempts === 1) {
+          // First wrong attempt -> Immediately ask student to try again!
+          cardEl.className = 'bg-amber-50 rounded-2xl p-4 sm:p-5 border-2 border-amber-400 shadow-sm';
+          triesEl.textContent = '残り解答回数: 1回（ラストチャンス）';
+          triesEl.className = 'text-xs font-extrabold text-amber-700';
+          fbEl.innerHTML = `<span class="text-rose-600">❌ 不正解です！もう一度すぐに解き直してください（あと1回挑戦できます）。</span>`;
+          showToast(`⚠️ 問${idx + 1}は不正解です！すぐに再挑戦してください（残り1回）。`);
+          // Reset select so they can immediately pick again
+          selEl.value = '';
+        } else {
+          // Second wrong attempt -> Lock question
+          st.solved = true;
+          st.earned = 0;
+          selEl.disabled = true;
+          cardEl.className = 'bg-rose-50/80 rounded-2xl p-4 sm:p-5 border-2 border-rose-400 shadow-sm';
+          triesEl.textContent = '解答終了 (0点)';
+          triesEl.className = 'text-xs font-bold text-rose-700';
+          fbEl.innerHTML = `<span class="text-rose-700">❌ 2回不正解のため終了です。正解は「<strong>${item.ans}</strong>」です。</span>`;
+        }
+      }
+
+      updateExamHeaderScore();
+    }
+
+    function updateExamHeaderScore() {
+      let totalEarned = 0;
+      let completedCount = 0;
+      Object.values(examState).forEach(s => {
+        totalEarned += s.earned;
+        if (s.solved) completedCount++;
+      });
+      document.getElementById('exam-live-score').textContent = `${totalEarned} / 100 点`;
+      document.getElementById('exam-progress').textContent = `${completedCount} / ${mockExamQuestions.length} 問`;
+    }
+
+    function finishMockExam() {
+      let totalEarned = 0;
+      let completedCount = 0;
+      Object.values(examState).forEach(s => {
+        totalEarned += s.earned;
+        if (s.solved) completedCount++;
+      });
+
+      const name = document.getElementById('disp-name').textContent;
+      const cls = document.getElementById('disp-class').textContent;
+      const num = document.getElementById('disp-number').textContent;
+
+      let rank = 'C（復習しよう）';
+      if (totalEarned >= 90) rank = 'S（大変優秀です！）';
+      else if (totalEarned >= 80) rank = 'A（素晴らしい成績です！）';
+      else if (totalEarned >= 65) rank = 'B（合格ライン達成！）';
+
+      const report = document.getElementById('exam-final-report');
+      report.classList.remove('hidden');
+      report.innerHTML = `
+        <div class="text-center border-b border-amber-200 pb-3">
+          <div class="text-xs font-bold text-amber-800 uppercase">Official Score Report / 模擬試験結果通知表</div>
+          <div class="text-3xl font-black text-slate-900 mt-1">${totalEarned} <span class="text-lg font-bold text-slate-600">/ 100 点</span></div>
+          <div class="inline-block mt-1 px-3 py-0.5 rounded-full bg-amber-600 text-white text-xs font-bold">評価ランク: ${rank}</div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-xs bg-white p-3 rounded-xl border border-amber-200">
+          <div><span class="text-slate-400 block">クラス</span><strong>${cls}</strong></div>
+          <div><span class="text-slate-400 block">出席番号</span><strong>${num}</strong></div>
+          <div><span class="text-slate-400 block">氏名</span><strong>${name}</strong></div>
+        </div>
+        <p class="text-xs text-slate-600">解答済み問題数: ${completedCount} / ${mockExamQuestions.length} 問</p>
+      `;
+      report.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ---------------------------------------------------------
+    // 6. TEACHER PORTAL (PASSWORD: 2026)
+    // ---------------------------------------------------------
+    function unlockTeacherPortal() {
+      const pw = document.getElementById('teacher-pw-input').value.trim();
+      if (pw === '2026') {
+        document.getElementById('teacher-login-box').classList.add('hidden');
+        document.getElementById('teacher-dashboard').classList.remove('hidden');
+        showToast('🔓 教員用ポータルのロックを解除しました。');
+      } else {
+        showToast('❌ パスワードが正しくありません。');
+      }
+    }
+
+    function lockTeacherPortal() {
+      document.getElementById('teacher-pw-input').value = '';
+      document.getElementById('teacher-dashboard').classList.add('hidden');
+      document.getElementById('teacher-login-box').classList.remove('hidden');
+      document.getElementById('teacher-preview-wrapper').classList.add('hidden');
+    }
+
+    function buildPrintableHTML(type) {
+      if (type === 'exam') {
+        const list = mockExamQuestions.map((m, i) => `
+          <div style="margin-bottom:10px; padding-bottom:6px; border-bottom:1px dotted #ccc;">
+            <div><strong>問${i + 1}</strong> [${m.pts}点] ${m.q}</div>
+            <div style="margin-left:18px; color:#333;">選択肢： ${m.opts.map((o, oi) => `(${oi + 1}) ${o}`).join('　')}</div>
+          </div>
+        `).join('');
+        return `
+          <h2 style="text-align:center; border-bottom:2px solid #000; padding-bottom:6px;">GERUNDS: 動名詞 総合模擬試験 問題用紙（100点満点）</h2>
+          <p style="text-align:right;">クラス：＿＿＿＿＿　番号：＿＿＿＿＿　氏名：＿＿＿＿＿＿＿＿＿＿＿＿</p>
+          <p style="font-size:12px;">※ 各問題の（　　）に入る最も適切な語句、または下線部の名称を番号で選び、解答用紙に記入しなさい。（問1〜40：各2点、問41〜60：各1点）</p>
+          ${list}
+        `;
+      } else if (type === 'sheet') {
+        let rows = '';
+        for (let i = 0; i < 30; i++) {
+          const q1 = mockExamQuestions[i];
+          const q2 = mockExamQuestions[i + 30];
+          rows += `
+            <tr>
+              <td style="border:1px solid #000; padding:5px; text-align:center; font-weight:bold;">問 ${i + 1} (${q1.pts}点)</td>
+              <td style="border:1px solid #000; padding:5px; width:35%;"></td>
+              <td style="border:1px solid #000; padding:5px; text-align:center; font-weight:bold;">問 ${i + 31} (${q2.pts}点)</td>
+              <td style="border:1px solid #000; padding:5px; width:35%;"></td>
+            </tr>
+          `;
+        }
+        return `
+          <h2 style="text-align:center; border-bottom:2px solid #000; padding-bottom:6px;">GERUNDS: 動名詞 総合模擬試験 解答用紙</h2>
+          <table style="width:100%; border-collapse:collapse; margin-bottom:14px;">
+            <tr>
+              <td style="border:1px solid #000; padding:8px; width:20%;">クラス：</td>
+              <td style="border:1px solid #000; padding:8px; width:20%;">番号：</td>
+              <td style="border:1px solid #000; padding:8px; width:40%;">氏名：</td>
+              <td style="border:1px solid #000; padding:8px; width:20%; font-weight:bold;">得点：　　　 / 100点</td>
+            </tr>
+          </table>
+          <table style="width:100%; border-collapse:collapse; font-size:13px;">
+            <thead>
+              <tr style="background:#f1f5f9;">
+                <th style="border:1px solid #000; padding:6px;">問題番号</th>
+                <th style="border:1px solid #000; padding:6px;">解答欄</th>
+                <th style="border:1px solid #000; padding:6px;">問題番号</th>
+                <th style="border:1px solid #000; padding:6px;">解答欄</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+      } else {
+        const keyRows = mockExamQuestions.map((m, i) => `
+          <tr>
+            <td style="border:1px solid #999; padding:5px; text-align:center;">問 ${i + 1}</td>
+            <td style="border:1px solid #999; padding:5px; text-align:center;">${m.pts}点</td>
+            <td style="border:1px solid #999; padding:5px; font-weight:bold; color:#047857;">${m.ans}</td>
+            <td style="border:1px solid #999; padding:5px;">${m.full}</td>
+          </tr>
+        `).join('');
+        return `
+          <h2 style="text-align:center; border-bottom:2px solid #000; padding-bottom:6px;">GERUNDS: 動名詞 総合模擬試験 模範解答・解説</h2>
+          <table style="width:100%; border-collapse:collapse; font-size:12px;">
+            <thead>
+              <tr style="background:#f1f5f9;">
+                <th style="border:1px solid #999; padding:6px;">番号</th>
+                <th style="border:1px solid #999; padding:6px;">配点</th>
+                <th style="border:1px solid #999; padding:6px;">正解</th>
+                <th style="border:1px solid #999; padding:6px;">完成英文</th>
+              </tr>
+            </thead>
+            <tbody>${keyRows}</tbody>
+          </table>
+        `;
+      }
+    }
+
+    function previewAndPrint(type) {
+      const wrapper = document.getElementById('teacher-preview-wrapper');
+      const area = document.getElementById('print-area');
+      const titleMap = {
+        exam: '模擬試験 問題用紙 プレビュー',
+        sheet: '生徒配布用 解答用紙 プレビュー',
+        key: '模範解答シート プレビュー'
+      };
+      document.getElementById('preview-title').textContent = titleMap[type];
+      area.innerHTML = buildPrintableHTML(type);
+      wrapper.classList.remove('hidden');
+      wrapper.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function downloadDoc(type) {
+      const content = `
+        <!DOCTYPE html>
+        <html lang="ja">
+        <head><meta charset="UTF-8"><title>GERUNDS_Exam_${type}</title>
+        <style>body{font-family:'Hiragino Kaku Gothic ProN','Meiryo',sans-serif; padding:24px; line-height:1.6;}</style>
+        </head>
+        <body>${buildPrintableHTML(type)}</body>
+        </html>
+      `;
+      const blob = new Blob([content], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const fileNames = {
+        exam: 'GERUNDS_動名詞_模擬試験問題用紙.html',
+        sheet: 'GERUNDS_動名詞_解答用紙.html',
+        key: 'GERUNDS_動名詞_模範解答.html'
+      };
+      a.href = url;
+      a.download = fileNames[type];
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`⬇️ ${fileNames[type]} をダウンロードしました！`);
+    }
+
+    // ---------------------------------------------------------
+    // 7. INITIALIZATION ON WINDOW LOAD
+    // ---------------------------------------------------------
+    window.onload = function () {
+      renderUnitProblems('unit28');
+      renderUnitProblems('unit29');
+      renderUnitProblems('unit30');
+      loadGame1();
+      loadGame2();
+      loadGame3();
+    };
+  </script>
+</body>
+</html>
